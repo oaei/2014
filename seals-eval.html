@@ -1,6 +1,6 @@
 <html>
 <head>
-<title>Ontology Alignment Evaluation Initiative::2013</title>
+<title>Ontology Alignment Evaluation Initiative::2014</title>
 <link rel="stylesheet" type="text/css" href="style.css" />
 <style type="text/css">
 span.important { color:red; }
@@ -8,26 +8,26 @@ span.important { color:red; }
 </head>
 <body>
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2013/">Ontology
-  Alignment Evaluation Initiative - SEALS platform evaluation modalities for OAEI 2013
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
+  Alignment Evaluation Initiative - SEALS platform evaluation modalities for OAEI 2014
   Campaign</a><a href="http://oaei.ontologymatching.org/"><img src="../oaeismall.jpg" alt="OAEI"
 		   style="float:right; margin-left: 5pt; border-style:none;"/></a>
 </div>
 
-<h1>SEALS platform evaluation modalities for OAEI 2013</h1>
+<h1>SEALS platform evaluation modalities for OAEI 2014</h1>
 
 <a href="http://www.seals-project.eu/"><img src="../seals-logo.jpg" alt="SEALS"
 		   style="float:right; margin-left: 5pt; border-style:none;"/></a>
 <p>
 
-The <a href="http://www.seals-project.eu">SEALS project</a> is
-dedicated to the evaluation of semantic web technologies. To that extent, it created a platform for easing this evaluation,
+The <a href="http://www.seals-project.eu">SEALS project</a> was
+dedicated to the evaluation of semantic web technologies. 
+To that extent, it created a platform for easing this evaluation,
 organizing evaluation campaigns, and building the community of tool
 providers and tool users around this evaluation activity.
-</p>
-<p>
-OAEI and SEALS are closely coordinated in the area of ontology matching. The SEALS platform covers other areas as well. The SEALS platform has been progressively integrated within OAEI
-evaluation. Starting in 2010, three tracks (benchmark, anatomy, conference) have been supported by SEALS with the use of a web based evaluation service. In 2011 we went a step further and deployed and executed most of the tools on the SEALS platform. In 2011.5, the evaluation was almost fully executed on the SEALS platform; the following tracks were conducted in this modality: benchmark, anatomy, conference, multifarm and scalability tests. These same tracks plus the library track will be executed this way in 2013.
+The SEALS platform has been progressively integrated within OAEI
+evaluation.
+It is now routingly used in ontology matching evaluation.
 </p>
 
 <p>
@@ -39,59 +39,20 @@ To ease communication between participants and track organizers, this year we wi
 <p>
 Participants have to follow this procedure (some participants of OAEI 2010, 2011 and 2011.5 have already conducted the first two steps):
 <ol>
-        <!--
-	<li><b>Create a user account in the SEALS platform</b>
-	Go to the SEALS portal
-	(<a href="http://www.seals-project.eu/join-the-community">http://www.seals-project.eu/join-the-community</a>)
-	and create a user account.
-	</li>
-	<li><b>Register your matching tool on the platform</b>
-	Logged in as a user, you can register a tool in the platform (click on the link 'Register your tool'). This requires
-	that you shortly describe your tool and categorize it choosing the menu entry 'Ontology Mapping Tool'. It does not
-	require that you upload the tool itself.
-	</li>
-	<li><b>Wrap the current version of your matching tool</b>
-	This step is described in detail in a tutorial (see Section below). It requires to create a small java class that acts as
-	a bridge. Further, you have to put the libraries used by your tool in a certain folder structure.
-	</li>
-	<li><b>Upload wrapped version of your matching tool</b></br>
-	Once you finished the step of tool wrapping and successfully made the tests described in the tutorial, you can upload your tool.
-	Go to the SEALS portal (<a href="http://www.seals-project.eu/">http://www.seals-project.eu/</a>) and log-in. Click on the link
-	'Upload a tool version', choose your tool, specify version information and upload the zip-file.
-	</li>
-	<li><b>Ask for an test evaluation <span class="important">(Deadline 01.09.2011, earlier requests are highly welcome and recommended)</span></b></br>
-	On request we evaluate your system on the platform to ensure compatibility.
-	This step is not yet automated and it requires us to manually run your wrapped tool inside the platform.
-	For doing so, you have to write an email (contact address at the end of this page)
-	and tell us about the evaluation request, also refering to the uploaded version of your tool.
-	As an answer we will tell you a few days (up to one week) later whether your systems can be run
-	on the SEALS platform and generates meaningful values. In
-	the future this step will be fully automated. For OAEI 2011, we will do it like that.
-	In case of problems a cycle from step 3 to step 5 is suggested.
-	</li>
-	<li><b>Wrap the final version of your matching tool</b></br>
-	Many system developers work hard till the final deadline is reached to improve their system. Please 
-	wrap the final version of your system as you did for a previous test version in Step 3.
-	</li>
-	<li><b>Upload wrapped final version of your matching tool <span class="important">(Final Deadline 23.09.2011)</span></b></br>
-	For the final evaluation we will use the final version that has been uploaded to the SEALS portal
-	prior to the deadline. Please add a remark in the description of the version to indicate that you want to partipate with this version in OAEI 2011.
-	</li>
-       -->
-     	<li><b>Create a user account in the SEALS platform and register your matching tool.</b>
+  <li><b>Create a user account in the SEALS platform and register your matching tool.</b>
     	Go to the SEALS portal (<a href="http://www.seals-project.eu/join-the-community">http://www.seals-project.eu/join-the-community</a>) and create a user account.  On the platform Logged in as a user, you can register a tool in the platform (click on the link 'Register your tool'). This requires that you shortly describe your tool and categorize it choosing the menu entry 'Ontology Mapping Tool'. It does not require that you upload the tool itself.
         </li>
 
-	<li><b>Wrap the current version of your matching tool.</b>
+  <li><b>Wrap the current version of your matching tool.</b>
 	This step is described in detail in a tutorial (see <a href="#tutorial">Section below</a>). It requires to create a small java class that acts as a bridge. Further, you have to put the libraries used by your tool in a certain folder structure.
 
-	<li><b>Upload a wrapped version of your matching tool and ask
+  <li><b>Upload a wrapped version of your matching tool and ask
 	for a dry run.</b> Note that an uploaded tool is available via
 	the web pages only for the organizers of the evaluation
 	campaign and for the owner of the tool itself.
 	</li>
 
-	<li><b>Inform the contact point that you intend to participate in OAEI 2013.</b> Send an email to the contact point with the following information: 
+  <li><b>Inform the contact point that you intend to participate in OAEI 2014.</b> Send an email to the contact point with the following information: 
 <ul>
 <li>Tool name: MyMatcher</li>
 <li>Tool name short (max 8 chars): MyMatch</li>
@@ -105,18 +66,18 @@ Participants have to follow this procedure (some participants of OAEI 2010, 2011
 </ul>
 	</li>
 
-	<li><b>Test your tool with the data sets available for each track.</b> Ids of data sets for testing your tool prior to the evaluation process are given in each track web page. Participants can test their tools with the <a href="#tutorial">SEALS client</a> on those data-sets until August 31th. For each track test, please inform the concerned track organizer about the status of your test. This will facilitate the final evaluation process. If you desire, you can send a copy of your e-mail to the OAEI contact point.
+  <li><b>Test your tool with the data sets available for each track.</b> Ids of data sets for testing your tool prior to the evaluation process are given in each track web page. Participants can test their tools with the <a href="#tutorial">SEALS client</a> on those data-sets until August 31th. For each track test, please inform the concerned track organizer about the status of your test. This will facilitate the final evaluation process. If you desire, you can send a copy of your e-mail to the OAEI contact point.
 	</li>
 
-	<li><b>Prepare, wrap and upload the final version of your matching tool.</b> 
-        <span class="important">(Final Deadline 31.08.2013)</span>
-        Many system developers work hard till the final deadline is reached to improve their system. Please wrap the final version of your system as you did for a previous test version in Step 3. For the final evaluation we will use the final version that has been uploaded to the SEALS portal prior to the deadline. Please add a remark in the description of the version to indicate that you want to participate with this version in OAEI 2013, and inform the OAEI 2013 contact person on that.
+  <li><b>Prepare, wrap and upload the final version of your matching tool.</b> 
+        <span class="important">(Final Deadline to be decided, usually end of August)</span>
+        Many system developers work hard till the final deadline is reached to improve their system. Please wrap the final version of your system as you did for a previous test version in Step 3. For the final evaluation we will use the final version that has been uploaded to the SEALS portal prior to the deadline. Please add a remark in the description of the version to indicate that you want to participate with this version in OAEI 2014, and inform the OAEI 2014 contact person on that.
 	</li>
 	
 </ol>
 </p>
 <p>
-In OAEI 2011.5, some tracks had experienced problems for running all the the tools under the same JDK version. Most participants continue to use JDK 1.6.xx, but new participants tend to use JDK 1.7. To facilitate the evaluation process please try to run your tool under this version (JDK 1.7). If it is not possible for you, please keep us informed.
+Previously, some tracks had experienced problems for running all the the tools under the same JDK version. Most participants continue to use JDK 1.6.xx, but new participants tend to use JDK 1.7. To facilitate the evaluation process please try to run your tool under this version (JDK 1.7). If it is not possible for you, please keep us informed.
 </p>
 <p>
 Once these steps have been conducted, we run all systems on the SEALS platform and generate the results. Each track organizer will decide whether the results will finally be presented via the SEALS portal or if they will be presented via result pages (similar as in the years before), or both.
@@ -135,13 +96,10 @@ Once these steps have been conducted, we run all systems on the SEALS platform a
 <p>In the tutorial there are mentioned several additional materials that are available here.<p>
 
 <ul>
-	 <!--<li><a href="suites.html">List of available Testsuites</a> contains IDs required as input to the client
-	(v3 of the tutorial/client is based on a more flexible way of referencing testsuites)<br/>-->
 	<li><a href="../2011/tutorial/linux/demomatcher-package.zip">Download demomatcher-package.zip</a> for LINUX (example of a tool correctly packaged)<br/>
 	or <a href="../2011/tutorial/windows/demomatcher-package.zip">download demomatcher-package.zip</a> for WINDOWS <br/>&nbsp;</li>
 	<li><a href="../2011/tutorial/seals-omt-validator.jar">Download seals-omt-validator.jar</a> (validates the structure and content of the zipped tool package)</li>
-<!--	<li><a href="client/seals-omt-client-v4-1beta.jar">Download seals-omt-client-v4-1beta.jar</a> (interfaces and client to execute the final tool package)</li>-->
-	<li><a href="http://web.informatik.uni-mannheim.de/oaei-interactive/2013/seals-omt-client-v4i.jar">Download seals-omt-client-v4i.jar</a> (interfaces and client to execute the final tool package)</li>
+	<li><a href="http://web.informatik.uni-mannheim.de/oaei-interactive/2014/seals-omt-client-v4i.jar">Download seals-omt-client-v4i.jar</a> (interfaces and client to execute the final tool package)</li>
 </ul>
 
 
@@ -157,9 +115,7 @@ in all command line examples given in the tutorial instead of &quot;seals-omt-cl
 
 <p>
 Within the Tutorial we show how you can use your wrapped tool to run locally a full evaluation. Thus, you can compute precision and recall for all of those testsuites listed in the track web pages at any time in your development process.</p>
-
-<p>Note also that we have modified seals-omt-client.jar compared to the OAEI 2011 version to allow a more flexible way of running testsuites. See Section 5.2 and 5.3 in the tutorial. This modification is fully backwards-compatible, i.e. the new version of the client works with all of the tools wrapped for OAEI 2011. No changes are required!</p>
-
+xs
 <h2>Track specific participation</h2>
 
 <p>A system that plans to participate in one of the SEALS supported tracks, will be
@@ -204,7 +160,7 @@ Do not hesitate to contact Ernesto Jimenez-Ruiz : ernesto [.] jimenez [.] ruiz [
 
 
 <div class="address">
-<div class="footer">http://oaei.ontologymatching.org/2013/seals-eval.html</div>
+<div class="footer">http://oaei.ontologymatching.org/2014/seals-eval.html</div>
 </div>
 </body>
 </html>
