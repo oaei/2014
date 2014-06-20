@@ -1,0 +1,206 @@
+<html>
+<head>
+<title>Ontology Alignment Evaluation Initiative::Benchmark</title>
+<link rel="stylesheet" type="text/css" href="../style.css" />
+</head>
+<body bgcolor="white" face="tahoma, arial">
+
+<!--table width="100%">
+<tr BGCOLOR="yellow" ALIGN="center"><td>
+Please use the latest version of the benchmantk suite (see <a href="logs.html">here</a>).<br />
+</td></tr>
+</table-->
+
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="..">Ontology Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+  <img width="200px" src="../../oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
+
+  <a href="http://www.seals-project.eu/">
+<img  width="200px" src="../../seals-logo.jpg" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+</div>
+
+<h1>Benchmark test</h1>
+
+<p>
+The goal of the benchmark test is to offer a set of tests which are wide in feature coverage, progressive and stable. It serves the purpose of evaluating the strength and weakness of matchers (by being progressive and wide coverage) and measuring the progress of matchers (by being stable and reusable over the years).
+</p>
+
+<p>
+</p> 
+
+<a name="datasets"/> 
+<h2>Data sets</h2>
+<p>
+The benchmark test library consists of data sets that are built from reference ontologies of different sizes and from different domains. The bibliographic ontology described <a href="../../tests/">here</a> has been the main reference ontology since the beginning of OAEI campaigns. Since OAEI 2011, we use new systematically generated benchmarks, based on other ontologies than the bibliographic one.
+</p>
+
+<p>As for previous campaigns, Benchmark test suites (or data sets)
+  will be generated from seed ontologies. The following (incomplete)
+  table summarizes the information about ontologies' sizes.
+  In 2014, we plan to generate more difficult tests, likely from the
+  same bibliographic ontology or from a third ontology. So, for these
+  new tests, the evaluation will be conducted in a blind fashion,
+  i.e., the participants will have no access to the original
+  ontologies.
+</p> 
+
+<table border="1" style="width: 30%">
+  <caption></caption>
+  <col />
+  <col />
+  <col />
+  <col />
+  <col />
+  <tbody>
+    <tr>
+      <td align='center'>Test set</td>
+      <td align='center'>biblio</td>
+      <!--td align='center'>2</td>
+      <td align='center'>3</td>
+      <td align='center'>4</td-->
+      <td align='center'>finance</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td colspan="5" align='center'>ontology size</td>
+    </tr>
+    <tr>
+      <td>classes+prop</td>
+      <td>97</td>
+      <td>633</td>
+    </tr>
+    <tr>
+      <td>instances</td>
+      <td>112</td>
+      <td>1113</td>
+    </tr>
+    <tr>
+      <td>entities</td>
+      <td>209</td>
+      <td>1746</td>
+    </tr>
+    <tr>
+      <td>triples</td>
+      <td>1332</td>
+      <td>21979</td>
+    </tr>
+  </tbody>
+</table>
+</table>
+
+<a name="test"/> 
+<h2>Testing your tool</h2> 
+<p>
+It is not necessary anymore to download the data sets (it has always been better to get it on the web). The <a href="../seals-eval.html">SEALS platform</a> will provide the data sets.
+</p>
+<p>
+Participants can test their tools using the standard  benchmark dataset described above, which can be downloaded <a href="../../2012/benchmarks/benchmarks.zip">here</a>. They can enforce testing with a subset of data sets built with reference ontologies used in previous campaigns, which are stored in the Test Data Repository accessible through the <a href="http://www.seals-project.eu/">SEALS portal</a>. Note that two of these data sets were built based on the same reference ontologies (biblio and finance) which will be used in OAEI 2014.
+</p> 
+
+<p>
+All those data sets maintain the structure explained in
+the <a href="../../tests/">Example of a complete benchmark data
+    set</a> section, and testing with those data sets can be done by
+using the <a href="../seals-eval.html#tutorial">SEALS client</a>. This
+client iterates over tests in a data set whose identifier is provided
+as a parameter. In all cases, the ontologies found in the data set
+directories are matched (either against the ontology found in
+101/onto.rdf, or both ontologies to match are in the same
+directory). The resulting alignments must be outputted in
+the <a href="http://alignapi.gforge.inria.fr/format.html">alignment
+    format</a>. They are placed in a local directory given also as a
+parameter to the client.
+</p> 
+ 
+<p>
+The identifiers of data sets for testing with the SEALS client are given below: 
+</p>
+
+<p>
+<div class="testsuite">
+<span class="title">Biblio data set</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">biblio-dataset</span></li>
+	<li>Version-ID: <span class="testsuiteid">biblio-dataset-r1</span></li>
+</ul>
+</div>
+</p>
+
+<!--p>
+<div class="testsuite">
+<span class="title">Jerm data set</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">jerm-dataset</span></li>
+	<li>Version-ID: <span class="testsuiteid">jerm-dataset-r1</span></li>
+</ul>
+</div>
+</p>
+
+<p>
+<div class="testsuite">
+<span class="title">Provenance data set</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">provenance-dataset</span></li>
+	<li>Version-ID: <span class="testsuiteid">provenance-dataset-r1</span></li>
+</ul>
+</div>
+</p-->
+
+<p>
+<div class="testsuite">
+<span class="title">Finance data set</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">finance-dataset</span></li>
+	<li>Version-ID: <span class="testsuiteid">finance-dataset-r1</span></li>
+</ul>
+</div>
+</p>
+
+<p>
+We encourage you to use the <a href="http://alignapi.gforge.inria.fr/">Alignment API</a> for manipulating and generating your alignments, and, in particular, for computing evaluation of 
+your results.
+</p> 
+
+<!--<a name="resources"/> 
+<h2>Resources</a></h2>
+
+<p>Available soon.</p> 
+
+<p>A <a href="bench.zip">zip file</a> (bibliographic benchmark) contains all the data about the test. That is: 
+<ul compact="1"> 
+<li>This web page;</li> 
+<li>All ontology/alignment pairs in OWL/RDF/XML;</li> 
+<li>The prior known alignments in RDF/XML;</li> 
+<li>All ontology/alignment pairs in HTML;</li> 
+
+<li>XSLT stylesheet from ontologies and alignment to HTML;</li> 
+<li>The provided expected alignments in RDF/XML (for the systematic benchmark);</li> 
+<li>A directory with some reference ontologies (iCal, Foaf);</li> 
+</ul> 
+</p> 
+
+<p>We would like to find a simple converter from OWL/XML/RDF to 
+N3 (and maybe RDFS).</p> 
+
+<p>You can use the <a href="http://alignapi.gforge.inria.fr/format.html">Alignment API</a> for manipulating and 
+generating your alignments (in particular for computing evaluation of 
+your results).</p> 
+--> 
+
+<a name="contacts"/> 
+<h2>Contacts</h2>
+<p>Contact address is Jerome : Euzenat # inria : fr</p>
+
+<div class="address">
+<div class="footer">http://oaei.ontologymatching.org/2014/benchmarks/</div>
+
+</div>
+</body>
+</html>
+
