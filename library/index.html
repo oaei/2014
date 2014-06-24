@@ -1,0 +1,120 @@
+<html>
+<head>
+<title>Ontology Alignment Evaluation Initiative::Library Track</title>
+<link rel="stylesheet" type="text/css" href="http://oaei.ontologymatching.org/2014/style.css" />
+<!--<style type="text/css">
+  h1 { margin-top:0.5em; }
+  h2,h3 { margin-top:1em; }
+  .typA { margin: 1cm;}
+</style>-->
+
+</head>
+<body>
+<br/>
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
+  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+  <br/>
+  <br/>
+  <br/>
+  <img  width="150px" src="book1.png" style="clear:left;float:left; margin-left: 1pt; border-style:none;"/></a>
+  <img width="150px" src="http://oaei.ontologymatching.org/oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
+ <a href="http://www.seals-project.eu/">
+<img  width="200px" src="Seals-logo-5.png" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+</div>
+<br/>
+<center>
+<h1>Library Track</h1>
+</center>
+<br/>
+<br/>
+
+<h2>Description:</h2>
+The library track  is a real-word task to match the STW and the TheSoz thesaurus. Both provide a vocabulary for economic resp. social science subjects and are used by libraries for indexation and retrieval. Altogether, the goal of this track is to show whether the matching systems can handle these lightweight ontologies including a huge amount of concepts and additional descriptions. To evaluate the results two steps are performed: first the automatic evaluation against an existing reference alignment and second the manual consideration of correspondences which are not included in the reference alignment. 
+
+<h2>Data Set:</h2>
+For this track, we use specific versions of the thesauri where extensions like SKOS-XL or own ones are not included.<br/> 
+There are two possibilites to run the data set. You can either download the data set or run it on the SEALS platform.
+
+<h3>Download:</h3>
+<h4><a href="LibrarySKOSDataSet.zip">SKOS-Version</a> (recommended)</h4>
+<h4><a href="LibraryOWLDatSet.zip">OWL-Version</a> (see remarks below)</h4>
+<h4><a href="referenceAll.rdf">Reference Alignment (Alignment Format)</a></h4>
+
+This reference alignment only contains equivalence correspondences between descriptors. Other correspondences, e.g. with subsumption relation or between descriptors and non-descriptors, 
+will be manually checked, if possible. It is not a strict 1:1 alignment!
+This is the updated reference alignment with additional correspondences which have been found by the matching systems.<br/>
+
+<h3>Parameter for the SEALS platform:</h3>
+<p>
+<div class="testsuite">
+<span class="title">Library SKOS Testsuite</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">05297c9c-ad72-4aba-995a-bda5f0bd2067</span></li>
+	<li>Version-ID: <span class="testsuiteid">e497e6b5-b6ef-4293-be24-9dccda76d0ff</span></li>
+</ul>
+</div>
+</p>
+
+<p>
+<div class="testsuite">
+<span class="title">Library OWL Testsuite with complete reference alignment</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">05297c9c-ad72-4aba-995a-bda5f0bd2067</span></li>
+	<li>Version-ID: <span class="testsuiteid">ced13a5c-b055-4d11-b9c1-a4d2a53e1f7d</span></li>
+</ul>
+</div>
+</p>
+
+We applied the following transformations to create an OWL-Version out of SKOS:<br/><br/>
+skos:concept &#x2794 owl:class<br/>
+skos:prefLabel, skos:altLabel &#x2794 rdfs:label <br/>
+skos:scopeNote, skos:notation &#x2794 rdfs:comment<br/>
+skos:narrower &#x2794 rdfs:superClassOf <br/>
+skos:broader &#x2794 rdfs:subClassOf <br/>
+skos:related &#x2794 rdfs:seeAlso<br/>
+<br/>
+Since OWL does not provide properties like preferred label and alternative label, we map both labels to rdfs:label. Thus, the information is lost which label is the preferred.
+If you like to have a more fine-grained distinction, you can implement your own SKOS to OWL transformation. 
+<br/>
+
+<h4>URI Transformation</h4>
+We invented a new namespace for the OWL version to avoid any confusion with the original data. First, we changed the base namespaces as following:<br/><br/>
+http://zbw.eu/stw/ &#x2794 http://stw.owl<br/>
+http://lod.gesis.org/thesoz/ &#x2794 http://thesoz.owl<br/><br/> 
+
+Within the original data, the concepts are divided into descriptors and non-descriptors. This disitnction is dropped during the transformation into OWL. Thus, the corresponding encoding into the URIs is also omitted. 
+Moreover, only letters and dots are permitted within the URI. Examples: <br/>
+<br/>
+http://zbw.eu/stw/thsys/72180 &#x2794 http://stw.owl#72180<br/>
+http://zbw.eu/stw/descriptor/16207-5 &#x2794 http://stw.owl#16207.5<br/>
+
+http://lod.gesis.org/thesoz/classification/4.1.07 &#x2794 http://thesoz.owl#4.1.07<br/>
+http://lod.gesis.org/thesoz/concept/10034303 &#x2794 http://thesoz.owl#10034303<br/>
+<br/>
+These transformations simplify the matching but nevertheless the original data can be reconstructed.
+
+<br/>
+<br/>
+
+<h3>STW:</h3>
+The STW Thesaurus for Economics provides vocabulary on any economic subject: more than 6,000 standardized subject headings (skos:Concepts, with preferred labels in English and German) and 19,000 additional keywords (skos:altLabels) in both languages. The vocabulary was developed for indexing purposes in libraries and economic research institutions and includes technical terms used in law, sociology, or politics, and geographic names. The entries are richly interconnected by 16,000 skos:broader/narrower and 10,000 skos:related relations. An additional hierarchy of main categories provides a high level overview. The vocabulary is maintained on a regular basis by <a href="http://zbw.eu/index-e.html">ZBW German National Library of Economics - Leibniz Centre for Economics</a> and published under a CC-by-sa-nc license. An online XHTML/RDFa version for convenient browsing is available <a href="http://zbw.eu/stw/">here</a>.
+<h3>TheSoz:</h3>
+The Thesaurus for the Social Sciences (TheSoz) serves as a crucial instrument for indexing documents and research information in the social sciences. It contains overall about 12,000 keywords, from which 8,000 are standardized subject headings (in English and German) and 4,000 additional keywords. The thesaurus covers all topics and sub-disciplines of the social sciences. Additionally terms from associated and related disciplines are included in order to support an accurate and adequate indexing process of interdisciplinary, practical-oriented and multi-cultural documents. The thesaurus is owned and maintained by <a href="http://www.gesis.org/en/home/">GESIS - Leibniz Institute for the Social Sciences</a>. Its SKOS version is published under a CC-by-nc-nd license. A HTML representation for browsing is available <a href="http://lod.gesis.org/thesoz/">here</a>. 
+
+<h2>Goal:</h2>
+Since the existing mapping of STW and TheSoz has been manually created by domain experts in the <a href="http://edoc.hu-berlin.de/conferences/dc-2008/mayr-philipp-177/PDF/mayr.pdf">KoMoHe project</a> and does not cover the changes and enhancements in both thesauri since 2006, the evaluation is supposed to show whether the creation of the alignment can be automated and to which degree. Moreover, the could possibly inform further automatic or semi-automatic mapping precedures to be implemented for a regular maintenance of the mapping. Additionally, we would like to see how current state-of-the-art matching systems are able to deal with lightweight ontologies which are very often used in practice. Due to the large amount of concepts together with the plenty of semantic relations and additional keywords, the matching systems need to find a way how to deal with these conditions. Thus, it should become clear which matching techniques are best suitable for such real-world tasks. 
+
+
+<h2>Organizers:</h2>
+Dominique Ritze (Research Gorup Data and Web Science, University of Mannheim)  dominique[.][at]informatik[.]uni-mannheim[.]de<br/>
+Kai Eckert (Research Gorup Data and Web Science, University of Mannheim)<br/>
+Benjamin Zapilko(GESIS)<br/>
+Andreas Oskar Kempf (GESIS)<br/>
+Joachim Neubert (ZBW)<br/>
+</div>
+</body>
+</html>
