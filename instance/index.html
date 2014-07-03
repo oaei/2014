@@ -1,0 +1,162 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+<title>OAEI 2014::Instance Matching Track</title>
+<link rel="stylesheet" type="text/css" href="css/style.css">
+</head><body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
+  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/2014">
+  <img src="imgs/oaeismall.jpg" style="float: right; margin-left: 10pt; margin-right: 10pt; margin-bottom: 10pt; border-style: none;" width="175px"></a>
+  <a href="http://www.seals-project.eu/">
+<img src="imgs/Seals-logo-5.png" style="clear: right; float: right; margin-right: 20pt; margin-left: 10pt; margin-bottom: 10pt; border-style: none;" width="150px"></a>
+</div>
+
+
+<h1>OAEI 2014::Instance Matching Track</h1>
+
+
+
+<h2><u>General description</u></h2>
+
+<p>The Instance Matching track consists of evaluating the degree of similarity between two dataset provided in form of OWL Aboxes. The task is based on a blind evaluation process in which the reference alignment are not provided to participants.</p>
+<p>The track is divided in two independent sub-tracks, namely <strong>identity recognition</strong> and <strong>similarity recognition</strong>.
+<p>
+The complete datasets for both the Instance Matching sub-tasks of the OAEI 2014 
+campaign can be downloaded as a zip file (<a href="http://islab.di.unimi.it/im_oaei_2014/im_oaei2014_datasets.zip">im_oaei2014_datasets.zip</a>)
+or accessed via the SEALS platform (see <a href="#datasets">dataset identifiers</a>).
+</p>
+
+<br>
+
+<h2>Identity recognition sub-task</h2>
+The goal of the identity recognition subtask if to determine when two OWL instances describe the same real-object.</p> 
+<p>The datasets for the Identity Recognition sub-task have been produced by automatically modify a set of original data in order to obtain different versions of the same description, using different languages and data representation formats.</p>
+<p>
+In particular, we provide two Aboxes:
+<ul>
+<li>oaei2014_identity_a.owl - (source)</li>
+<li>oaei2014_identity_b.owl - (target)</li>
+</ul>
+The source Abox contains 1330 instances that are described by means of 4 classes, 5 datatype properties, and 1 annotation property. The target Abox contains 2649 instances described by means of 4 classes, 4 datatype properties, 1 object property, and 1 annotation property.
+</p>
+<p>We ask the participants to match the instances of the class <code>http://www.instancematching.org/ontologies/oaei2014#Book</code> of the source Abox against the instances of the same class in the target ontology.
+The goal of the sub-task is to produce a set of mappings between instances of the source Abox and instances of the target Abox. Each instance of the source Abox <strong>may have none, one, or more than one</strong> matching counterparts in the target ontology.
+</p>
+<p>
+The evaluation of Identity Recognition will be run with support of <a href="http://www.seals-project.eu/">SEALS</a>. 
+This requires that you wrap your matching system in a way that allows us to execute it on the 
+SEALS platform (see <a href="http://oaei.ontologymatching.org/2014/seals-eval.html">OAEI 2014 evaluation details</a>). 
+</p>
+<p>
+Additionally, participants are requested to provide also the mappings in TSV format, i.e., <br>
+<code>uri_of_source_instance\turi_of_target_instance\tsimilarity_value\n</code> for each mapping<br>
+sending a text file containing the mappings to <a href="mailto:alfio.ferrara@unimi.it">Alfio Ferrara (alfio.ferrara@unimi.it)</a>.
+
+<h2>Similarity recognition sub-task</h2>
+<p>The goal of the similarity recognition subtask if to determine the degree of similarity between two OWL instances, even when the two instances describe different real-objects. 
+</p>
+<p>The datasets for the Similarity Recognition sub-task have been produced by asking more than 250 persons to evaluate the degree of similarity between instances describing real books. In order to determine the degree of similarity for each pair of instances, we envisaged the crowd-sourcing system <strong><a href="http://island.ricerca.di.unimi.it/projects/argo/">Argo (Italian language)</a></strong>, which aims of collecting a consensus among users about the correct value of similarity.   
+</p>
+
+<p>
+In particular, we provide two Aboxes:
+<ul>
+<li>oaei2014_similarity_a.owl - (source)</li>
+<li>oaei2014_similarity_b.owl - (target)</li>
+</ul>
+</p>
+
+<p><strong>What we expect from participants:</strong> we ask participants to produce a degree of similarity between <strong>ALL</strong> the possible pairs of instances of the class <code>http://www.instancematching.org/ontologies/oaei2014#Book</code> of the source Abox and the instances of the same class in the target ontology, in order to compare the results against the similarity evaluation performed by real users.
+Since the source Abox contains 173 book instances and the target Abox contains 172 instances, we expect participants to provide <code>173x172 = 29756</code> mappings, each featured with a <strong>degree of similarity in the range [0,1]</strong>.</p>
+<p>
+The evaluation of Similarity Recognition will be run with support of <a href="http://www.seals-project.eu/">SEALS</a>. 
+This requires that you wrap your matching system in a way that allows us to execute it on the 
+SEALS platform (see <a href="http://oaei.ontologymatching.org/2014/seals-eval.html">OAEI 2014 evaluation details</a>). 
+</p>
+<p>
+Additionally, participants are requested to provide also the mappings in TSV format, i.e., <br>
+<code>uri_of_source_instance\turi_of_target_instance\tsimilarity_value\n</code> for each mapping<br>
+sending a text file containing the mappings to <a href="mailto:alfio.ferrara@unimi.it">Alfio Ferrara (alfio.ferrara@unimi.it)</a>.
+
+
+<br>
+
+
+<h2><a name="datasets"><u>Data sets</u></a></h2>
+
+<p>
+The complete datasets for both the Instance Matching sub-tasks of the OAEI 2014 
+campaign can be downloaded as a zip file (<a href="http://islab.di.unimi.it/im_oaei_2014/im_oaei2014_datasets.zip">im_oaei2014_datasets.zip</a>)
+</p>
+
+<p>Required input for the SEALS OMT client:</p>
+
+<p><strong>Identity Matching</strong></p>
+<p>
+</p><div class="testsuite">
+<ul>
+<li><b>Repository:</b>  <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+<li><b>Suite-ID:</b>  <span class="testsuiteid">8c2a9200-de95-4dd1-9e08-670f858a540f</span></li>
+<li><b>Version-ID:</b>  <span class="testsuiteid">0467bf56-5bdb-4d3a-9e75-ad5bd35c576a</span></li>
+</ul>
+</div>
+<p></p>
+
+<p><strong>Similarity Matching</strong></p>
+<p>
+</p><div class="testsuite">
+<ul>
+<li><b>Repository:</b>  <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+<li><b>Suite-ID:</b>  <span class="testsuiteid">e65599bb-8c49-4f59-bd6b-6c970bfbee7f</span></li>
+<li><b>Version-ID:</b>  <span class="testsuiteid">e029f59b-7bd2-4304-a7a2-9589198d7b21</span></li>
+</ul>
+</div>
+<p></p>
+
+<br>
+
+
+
+<!--
+<a href="http://oaei.ontologymatching.org/">
+<img src="./undercons.jpg" style="border-style: none;" width="175px"></a>
+<a href="http://oaei.ontologymatching.org/">
+<img src="./undercons2.gif" style="border-style: none;" width="140px"></a>
+
+<br />
+<a href="http://oaei.ontologymatching.org/">
+<img src="./undercons2.gif" style="border-style: none;" width="100px"></a>
+
+<p><FONT COLOR="red">The datasets are already available but the description is still under construction.</FONT></p>
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+<br>
+
+
+<div class="address">
+<div class="footer">
+Contact: alfio [.] ferrara [at] unimi [.] it <br>
+<a href="http://islab.di.unimi.it/ferrara">http://islab.di.unimi.it/ferrara</a></div>
+<!--$Id$-->
+</div>
+
+
+
+
+
+</body></html>
