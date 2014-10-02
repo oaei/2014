@@ -15,7 +15,7 @@
 
 <h1>Results of Evaluation for the Conference track within OAEI 2014</h1>
 <p>
-Tools have been evaluated based on reference alignment with regard to their precision, recall and F-measures performace. We also provide brief report about runtimes and will provide a report about degree of alignment incoherence.
+Tools have been evaluated based on reference alignment with regard to their precision, recall and F-measures performace. We also provide brief report about runtimes and about degree of alignment incoherence.
 </p>
 <h2>Evaluation setting</h2>
 <p>
@@ -112,26 +112,48 @@ This year all tools finished all 21 testcases within 1 minute or around 1 minute
 <p>
 
 <h1>Results of evaluation based on logical reasoning</h1>
-<p>To appear soon
+
+<p>
+As in the previous years, we apply the Maximum Cardinality measure to evaluate the degree of alignment incoherence. This metric measures the fraction of correspondences that have to be removed to select, with a minimum number of removals, a coherent subset of the input alignment. It differs from those metrics that are based on counting the number of unsatisfiable classes. Details on this measure and its implementation can be found in [1].
 </p>
 
-<!--
+<table  border="1" cellpadding="3" cellspacing="0">
+<tr><th>Matcher       </th><th>Average <br>Alignmet Size</th><th>Number of <br>incoherent alignments</th><th>Average Degree <br>of Incoherence</th></tr>
+
+
+<tr><td>AML	        </td><td>10.952	</td><td>0	</td><td>0%     </td></tr>
+<tr><td>AOT*	    </td><td>59.167	</td><td>18	</td><td>40.4%  </td></tr>
+<tr><td>AOTL	    </td><td>14.429	</td><td>17	</td><td>14.4%  </td></tr>
+<tr><td>LogMap	    </td><td>10.714	</td><td>0	</td><td>0%     </td></tr>
+<tr><td>LogMapC	    </td><td>10.238	</td><td>0	</td><td>0%     </td></tr>
+<tr><td>LogMapLite	</td><td>9.905	</td><td>7	</td><td>5.4%   </td></tr>
+<tr><td>MaasMtch*	</td><td>33.000	</td><td>19 </td><td>21%    </td></tr>
+<tr><td>OMReasoner	</td><td>8.095	</td><td>4	</td><td>2.5%   </td></tr>
+<tr><td>RSDLWB	    </td><td>8.333	</td><td>4	</td><td>2.5%   </td></tr>
+<tr><td>XMap	    </td><td>8.143	</td><td>0	</td><td>0%     </td></tr>
+</table>
+
+<p>
+We computed the average for all 21 test cases of the conference track for which there exists a reference alignment. In two cases (marked with an asterisk) we could not compute the exact degree of incoherence due to the combinatorial complexity of the problem, however we were still able to compute a lower bound for which we know that the actual degree is not lower.
+</p>
+
+<p>The systems AML, LogMap (excluding LogMapLite, where reasoning option is disabled), and XMap generate coherent alignments. However, these systems generated coherent alignments already in the previous year. The other systems generate results with highly varying degree of incoherence. The degree of incoherence is correlated with the size of the generated alignments. This can be expected because smaller alignments are usually more precise and logical conflicts will occur only rarely. However, there are systems with relatively small alignments that cannot ensure coherence (e.g., OMReasoner and RSDLWB). Overall, the field has not improved compared to the previous year with respect to generating coherent alignments respecting the logical constraints implied by the axioms of the matched ontologies.
+</p>
 
 <h2>Acknowledgements</h2>
 We would like to thank to Christian Meilicke for his "evaluation based on logical reasoning".
 
--->
+
 
 <h1>Contacts</h1>
 <p>Contact address is Ondřej Zamazal (ondrej.zamazal at vse dot cz).</p>
 
-<!--
+
 
 <h2>References</h2>
 
 <p>[1] Christian Meilicke. Alignment Incoherence in Ontology Matching. PhD thesis at University Mannheim 2011.</p>
 
--->
 
 <!--
 <p>
