@@ -1,7 +1,7 @@
 <html>
 <head>
 <title>Ontology Alignment Evaluation Initiative::Anatomy</title>
-<link rel="stylesheet" type="text/css" href="http://oaei.ontologymatching.org/2013/style.css" />
+<link rel="stylesheet" type="text/css" href="http://oaei.ontologymatching.org/2014/style.css" />
 <style type="text/css">
 #Kopfbereich { position:absolute; top:20px; left:30px; }
 #table { position:static; top:100px; left:30px; }
@@ -14,27 +14,17 @@ table { border:solid 1px }
 
 <!-- array containg all data -->
 var data = new Array(
-"AML","15","1315","0.954","0.886","0.827","0.545", "X",
-"AML-bk","43","1477","0.954","0.942","0.929","0.817", "X",
-"CIDER-CL","12308","1711","0.648","0.687","0.732","0.307", "-",
-"GOMMA*","9","1264","0.956","0.87","0.797","0.471", "-",
-"GOMMA-bk*","11","1534","0.917","0.923","0.928","0.813", "-",
-"HerTUDA*","117","1479","0.69","0.681","0.673","0.154","-",
-"HotMatch","300","989","0.979","0.773","0.639","0.145", "-",
-"IAMA","10","845","0.996","0.713","0.555","0.014", "-",
-"LogMap","13","1398","0.918","0.881","0.846","0.595", "X",
-"LogMapLite","7","1148","0.962","0.829","0.728","0.29", "-",
-"MaasMatch","8532","2011","0.359","0.409","0.476","0.232", "-",
-"MapSSS","2040","1296","0.898","0.828","0.768","0.443", "-",
-"ODGOMS","1212","1102","0.979","0.824","0.712","0.237","-",
-"ServOMap","43","975","0.961","0.752","0.618","0.099","-",
-"StringsAuto","1444","1314","0.899","0.835","0.779","0.433", "-",
-"WeSeE","34343","935","0.616","0.47","0.38","0.091","-",
-"WikiMatch","19366","1027","0.987","0.797","0.669","0.147", "-",
-"XMapGen","403","1304","0.808","0.747","0.695","0.192", "-",
-"XMapSig","393","1192","0.856","0.753","0.673","0.134", "-",
-"YAM++","62**","1395","0.944","0.905","0.869","0.661","-",
-"StringEquiv",  "-","946","0.997","0.766","0.622","0.000", "-" 
+"AML","28","1478","0.956","0.944","0.932","0.822","X",
+"AOT_2014","896","2698","0.436","0.558","0.775","0.405","-",
+"AOTL_2014","2524","167","0.707","0.14","0.078","0.01","-",
+"LogMap","12","1398","0.918","0.881","0.846","0.595","X",
+"LogMap-Bio","535","1547","0.888","0.897","0.906","0.752","X",
+"LogMap-C","22","1061","0.975","0.802","0.682","0.433","X",
+"LogMapLite","5","1148","0.962","0.829","0.728","0.29","-",
+"MaasMtch","49","1187","0.914","0.803","0.716","0.248","-",
+"RSDLWB","1337","941","0.978","0.749","0.607","0.01","-",
+"XMap","22","1370","0.94","0.893","0.85","0.606","X",
+"StringEquiv","-","946","0.997","0.766","0.622","0.000", "-"
 );
 
 <!-- array in which the sorted data is located -->
@@ -172,7 +162,7 @@ function writeTable(Array) {
 	  else {
           content += "<tr bgcolor=\"FFDDFF\">";
       }
-	  if(Array[i * columns] == data[160]) {
+	  if(Array[i * columns] == data[80]) {
           content += "<tr bgcolor=\"DCDCDC\">";
       }      
       
@@ -226,27 +216,26 @@ function NumsortInverse(a,b){
     return b-a; 
 }
 </script>
-<title>table</title>
 </head>
 <body onLoad="createSortedLine(-1,''); writeTable(data);">
 
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2013/">Ontology
-  Alignment Evaluation Initiative - OAEI-2013 Campaign</a>
+<a style="color: grey; line-height: 5mm;" href="..">Ontology
+  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
   <a href="http://oaei.ontologymatching.org/">
-  <img width="200px" src="http://oaei.ontologymatching.org/oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
+  <img width="200px" src="../../../oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
+
   <a href="http://www.seals-project.eu/">
-<img  width="200px" src="Seals-logo-5.png" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+<img  width="200px" src="../../../seals-logo.jpg" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
 </div>
 
-
-<h1>Results for OAEI 2013</h1>
+<h1>Results for OAEI 2014 - Anatomy track</h1>
 
 <h2>Generated alignments</h2>
 
 <p>We have collected all generated alignments and make them available in a zip-file via the following link. These alignments are the raw results that the following report is based on.</p>
 
-<p><a href="oaei2013-anatomy-alignments.zip">&gt;&gt;&gt; download raw results</a></p>
+<p><a href="oaei2014-anatomy-alignments.zip">&gt;&gt;&gt; download raw results</a></p>
 
 
 <h2>Experimental setting</h2>
@@ -254,8 +243,8 @@ function NumsortInverse(a,b){
 <p>
 We conducted experiments by executing each system in its standard setting and we compare precision, recall, F-measure and recall+. The measure recall+ indicates the amount of detected non-trivial correspondences. The matched entities in a non-trivial correspondence do not have the same normalized label. The approach that generates only trivial correspondences is depicted as baseline <i>StringEquiv</i> in the following section. We used a different machine compared to previous years. Thus, runtime results are not fully comparable across years. 
 <p>
-This year we run the systems on a server with 3.46 GHz (6 cores) and 8GB RAM allocated to the matching systems. Further, we used the SEALS
-client to execute our evaluation. However, similar to last year's evaluation, we slightly changed the way how precision and recall are computed, i.e., the results generated by the SEALS client vary in some cases by 0.5% compared to the results presented below. In particular, we removed trivial correspondences in the oboInOwlnamespace like  
+Same as the last year, we run the systems on a server with 3.46 GHz (6 cores) and 8GB RAM allocated to the matching systems. Further, we used the SEALS
+client to execute our evaluation. However, we slightly changed the way how precision and recall are computed, i.e., the results generated by the SEALS client vary in some cases by 0.5% compared to the results presented below. In particular, we removed trivial correspondences in the oboInOwlnamespace like  
 <br/>
 <br/>
 <i>http://...oboInOwl#Synonym = http://...oboInOwl#Synonym</i>
@@ -266,40 +255,42 @@ as well as correspondences expressing relations different from equivalence. Usin
 </p>
 
 <h2>Results</h2>
-<p>In the following, we analyze all participating systems that could generate an alignment in less than ten hours. The listing comprises of 20 entries. Four systems participated each with two different versions. These are AML and GOMMA with versions which use background knowledge (indicated with suffix "-bk"), LogMap with a lightweight version LogMapLite that uses only some core components and XMap with versions XMapSig and XMapGen which use two different algorithms. GOMMA and HerTUDA participated with the same system as last year (indicated by * in the table). In addition to these two tools we have eight more systems which participated in 2012 and now participated with new versions  (HotMatch, LogMap, MaasMatch, MapSSS, ServOMap, WeSeEMatch, WikiMatch and Yam++). Due to some software and hardware incompatibilities, Yam++ had to be run on a different machine and therefore its runtime (indicated by **) is not fully comparable to the other systems' runtimes. For more details, we refer the reader to the papers presenting the systems. Thus, 20 different systems generated an alignment within the given time frame. There were four participants CroMatcher, RiMOM2013, OntoK and Synthesis that did not finish in time or threw an exception. 
+<p>In the following, we analyze all participating systems that could generate an alignment in less than ten hours. The listing comprises of 10 entries. There were 2 systems which participated with different versions. These are AOT with versions AOT and AOTL, LogMap with four different versions LogMap, LogMap-Bio, LogMap-C and a lightweight version LogMapLite that uses only some core components. In addition to LogMap and LogMapLite we have 3 more systems which participated in 2013 and now participated with new versions (AML, MaasMatch, XMap). For more details, we refer the reader to the papers presenting the systems. Thus, 10 different systems generated an alignment within the given time frame. There were four participants (InsMT, InsMTL, OMReasoner and RiMOM-IM) that threw an exception or produced an empty alignment and are not considered in the evaluation. 
 </p>
 
+<center>
 <noscript>
 <p>Java-Script need to be enabled!</p>
 </noscript>
-</div>
 <div id="table"></div>
+</center>
 <p>
-We have 9 systems which finished in less than 100 seconds, compared to 8 systems in OAEI 2012 and 2 systems in OAEI 2011. This year we have 20 out of 24 systems which generated results which is comparable to last year when 14 out of 18 systems generated results within the given time frame. The top systems in terms of runtimes are LogMap, GOMMA, IAMA and AML. Depending on the specific version of the systems, they require between 7 and 15 seconds to match the ontologies. The table shows that there is no correlation between quality of the generated alignment in terms of precision and recall and required runtime. This result has also been observed in previous OAEI campaigns.
+We have 6 systems which finished in less than 100 seconds, compared to 10 systems in OAEI 2013 and 8 systems in OAEI 2012. This year we have 10 out of 13 systems which generated results which is comparable to last year when 20 out of 24 systems generated results within the given time frame. The top systems in terms of runtimes are LogMap, XMap and AML. Depending on the specific version of the systems, they require between 5 and 30 seconds to match the ontologies. The table shows that there is no correlation between quality of the generated alignment in terms of precision and recall and required runtime. This result has also been observed in previous OAEI campaigns.
 </p>
 <p>
-The table also shows the results for precision, recall and F-measure. In terms of F-measure, the two top ranked systems are AML-bk and GOMMA-bk. These systems use background knowledge, i.e., they are based on mapping composition techniques and the reuse of mappings between UMLS, Uberon and FMA.
+The table also shows the results for precision, recall and F-measure. In terms of F-measure, the top ranked systems are AML, LogMap-Bio, LogMap and XMap. The latter two generate similar alignments. The results of these four systems are at least as good as the results of the best systems in OAEI 2007-2010. AML has the highest F-measure up to now. Other systems in earlier years that obtained an F-measure that is at least as good as the fourth system this year are AgreementMaker (predecessor of AML) (2011, F-measure: 0.917), GOMMA-bk (2012/2013, F-measure: 0.923/0.923), YAM++ (2012/2013, F-measure 0.898/0.905), and CODI (2012, F-measure: 0.891).
+</p>
+This year we have 7 out of 10 systems which achieved an F-measure that is higher than the baseline which is based on (normalized) string equivalence (StringEquiv in the table). This is a better result (percentage-wise) than the last year but still lower than in OAEI 2012 when 13 out of 17 systems produced alignments with F-measure higher than the baseline. Both systems, XMap and MaasMatch, which participated in the last year and had results below the baseline, achieved better results than the baseline this year.
 </p>
 <p>
-AML-bk and GOMMA-bk are followed by a group of matching systems (YAM++, AML, LogMap, GOMMA) generating alignments that are very similar with respect to precision, recall and F-measure (between 0.87 and 0.91 F-measure). To our knowledge, these systems either do not use specific background knowledge for the biomedical domain or only in a very limited way. The results of these systems are at least as good as the results of the best system in OAEI 2007-2010. Only AgreementMaker in 2011 using additional background knowledge could generate better results than these systems. 
-</p>
-This year we have 8 out of 20 systems which achieved an F-measure that is lower than the baseline which is based on (normalized) string equivalence (StringEquiv in the table). This is a negative trend compared to the last year when only 4 out of 17 systems produced alignments with F-measure lower than the baseline.
+Moreover, nearly all systems find many non-trivial correspondences. Exception are systems RSDLWB and AOTL that generate an alignment that is quite similar to the alignment generated by the baseline approach. 
 </p>
 <p>
-Moreover, nearly all systems find many non-trivial correspondences. An exception are systems IAMA and WeSeE that generate an alignment that is quite similar to the alignment generated by the baseline approach. 
+There are 5 systems which participated in the last year, AML, LogMap, LogMapLite, MaasMatch and XMap. From these systems LogMap and LogMapLite achieved the identical results as the last year, while AML, MassMatch and XMap improved their results. MaasMatch and XMap showed a considerable improvement. In the case of MaasMatch, its precision was improved from 0.359 to 0.914 (and the F-measure from 0.409 to 0.803) while XMap which participated with two versions in the last year increased its precision from 0.856 to 0.94 (and F-measure from 0.753 to 0.893) compared to the XMapSig version which achieved a better F-measure last year.
 </p>
+
 <p>
-From the systems which participated in the last year WikiMatch showed a considerable improvement. It increased the precision from 0.864 to 0.987 (and the F-measure from 0.758 to 0.797). The other systems produced very similar results compared to the previous year. One exception is the WeSeE system which achieved an F-measure which is almost 50% lower than the previous year.
+A positive trend can be seen when it comes to coherence of alignments. Last year only 3 systems out of 20 produced a coherent alignment while this year half of the systems produced such alignment.
 </p>
 
 <h2>Conclusions</h2>
 
 
 <p>
-This year 24 systems participated in the anatomy track out of which 20 produced results within 10 hours. This is so far the highest number of participating systems as well as the highest number of systems which produce results given time constraints for the anatomy track. There is an increase in the number of systems which achieve an F-measure lower than the baseline.
+This year 14 systems participated in the anatomy track out of which 10 produced results. This is a significant decrease in the number of participating systems. However, the majority of the systems which participated in the last year significantly improved their results.
 </p>
 <p>
-As last year, we have witnessed a positive trend in runtimes as the majority of systems finish execution in less than an hour (16 out of 20). This year's result for the AML-bk system improves the best result in terms of F-measure set by a previous version of the system in 2010 and makes it also the top result for the anatomy track.
+As last year, we have witnessed a positive trend in runtimes as all the systems which produced an alignment finished execution in less than an hour. Same as the last year, the AML system set the top result for the anatomy track by improving the result from the last year. The AML system improved in terms of all measured metrics.
 </p>
 
 <h3>Acknowledgements</h3>
@@ -313,8 +304,8 @@ We would like to thank <b>Christian Meilicke</b> for his advices and support wit
 
 <p>This track is organized by <a href="http://www.ida.liu.se/department/contact/contactcard.en.shtml?zladr41">Zlatan Dragisic</a>, <a href="http://www.ida.liu.se/department/contact/contactcard.en.shtml?valiv">Valentina Ivanova</a> and <a href="http://www.ida.liu.se/~patla/index.shtml">Patrick Lambrix</a>. If you have any problems working with the ontologies, any questions related to tool wrapping, or any suggestions related to the anatomy track, feel free to write an email to oaei-anatomy [at] ida [.] liu [.] se.</p>
 
-<div class="footer">http://oaei.ontologymatching.org/2013/</div>
-<!--$Id$-->
+<div class="address">
+<div class="footer">http://oaei.ontologymatching.org/2014/results/anatomy/</div>
 </div>
 </body>
 </html>

@@ -30,6 +30,9 @@
 <br/>
 <br/>
 
+<h2>Results</h2>
+<p>Results are <a href="results.html">available</a>.</p>
+
 <h2>Description:</h2>
 The library track  is a real-word task to match the STW and the TheSoz thesaurus. Both provide a vocabulary for economic resp. social science subjects and are used by libraries for indexation and retrieval. Altogether, the goal of this track is to show whether the matching systems can handle these lightweight ontologies including a huge amount of concepts and additional descriptions. To evaluate the results two steps are performed: first the automatic evaluation against an existing reference alignment and second the manual consideration of correspondences which are not included in the reference alignment. 
 
@@ -38,8 +41,9 @@ For this track, we use specific versions of the thesauri where extensions like S
 There are two possibilites to run the data set. You can either download the data set or run it on the SEALS platform.
 
 <h3>Download:</h3>
-<h4><a href="LibrarySKOSDataSet.zip">SKOS-Version</a> (recommended)</h4>
-<h4><a href="LibraryOWLDatSet.zip">OWL-Version</a> (see remarks below)</h4>
+<h4><a href="LibrarySKOS.zip">SKOS-Version</a> (recommended)</h4>
+<h4><a href="LibraryOWLDataSet.zip">OWL-Version</a> (see remarks below)</h4>
+<h4><a href="LibraryOWLWithLabels.zip">OWL-Version with skos:prefLabel and skos:alternativeLabel</a> (see remarks below)</h4>
 <h4><a href="referenceAll.rdf">Reference Alignment (Alignment Format)</a></h4>
 
 This reference alignment only contains equivalence correspondences between descriptors. Other correspondences, e.g. with subsumption relation or between descriptors and non-descriptors, 
@@ -69,6 +73,17 @@ This is the updated reference alignment with additional correspondences which ha
 </div>
 </p>
 
+<p>
+<div class="testsuite">
+<span class="title">Library OWL Testsuite with skos:prefLabel and skos:alternativeLabel</span></li>
+<ul>
+	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+	<li>Suite-ID: <span class="testsuiteid">05297c9c-ad72-4aba-995a-bda5f0bd2067</span></li>
+	<li>Version-ID: <span class="testsuiteid">7fe462c8-dd9d-40b3-8d78-6f9ce008bd41</span></li>
+</ul>
+</div>
+</p>
+
 We applied the following transformations to create an OWL-Version out of SKOS:<br/><br/>
 skos:concept &#x2794 owl:class<br/>
 skos:prefLabel, skos:altLabel &#x2794 rdfs:label <br/>
@@ -77,8 +92,7 @@ skos:narrower &#x2794 rdfs:superClassOf <br/>
 skos:broader &#x2794 rdfs:subClassOf <br/>
 skos:related &#x2794 rdfs:seeAlso<br/>
 <br/>
-Since OWL does not provide properties like preferred label and alternative label, we map both labels to rdfs:label. Thus, the information is lost which label is the preferred.
-If you like to have a more fine-grained distinction, you can implement your own SKOS to OWL transformation. 
+Since OWL does not provide properties like preferred label and alternative label, we map both labels to rdfs:label. Thus, the information is lost which label is the preferred. In the new OWL version with prefered and alternative labels, this information is still available! If you like to have a more fine-grained distinction, you can implement your own SKOS to OWL transformation. 
 <br/>
 
 <h4>URI Transformation</h4>
