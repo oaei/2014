@@ -37,7 +37,10 @@ The benchmark test library consists of data sets that are built from reference o
 </p>
 
 <p>As for previous campaigns, Benchmark test suites (or data sets)
-  will be generated from seed ontologies. The following (incomplete)
+  will be generated from seed ontologies.
+This year we have used two ontologies from the energy-efficient
+  building domain ontologies, that we call <a href="http://casas.wsu.edu/owl/cose.owl">cose</a> and <a href="http://elite.polito.it/ontologies/dogont.owl">dog</a>.
+ The following
   table summarizes the information about ontologies' sizes.
 </p>
 
@@ -53,10 +56,8 @@ The benchmark test library consists of data sets that are built from reference o
     <tr>
       <td align='center'>Test set</td>
       <td align='center'>biblio</td>
-      <!--td align='center'>2</td>
-      <td align='center'>3</td>
-      <td align='center'>4</td-->
-      <td align='center'>finance</td>
+      <td align='center'>cose</td>
+      <td align='center'>dog</td>
     </tr>
     <tr>
       <td></td>
@@ -65,35 +66,39 @@ The benchmark test library consists of data sets that are built from reference o
     <tr>
       <td>classes+prop</td>
       <td>97</td>
-      <td>633</td>
+      <td>196</td>
+      <td>842</td>
     </tr>
     <tr>
       <td>instances</td>
       <td>112</td>
-      <td>1113</td>
+      <td>34</td>
+      <td>0</td>
     </tr>
     <tr>
       <td>entities</td>
       <td>209</td>
-      <td>1746</td>
+      <td>235</td>
+      <td>848</td>
     </tr>
     <tr>
       <td>triples</td>
       <td>1332</td>
-      <td>21979</td>
+      <td>690</td>
+      <td>10625</td>
     </tr>
   </tbody>
 </table>
 </table>
 </caption>
 
-<p>
+<!--p>
   In 2014, we plan to generate more difficult tests, likely from the
   same bibliographic ontology or from a third ontology. So, for these
   new tests, the evaluation will be conducted in a blind fashion,
   i.e., the participants will have no access to the original
   ontologies.
-</p> 
+</p--> 
 
 <a name="test"/> 
 <h2>Testing your tool</h2> 
@@ -128,41 +133,30 @@ The identifiers of data sets for testing with the SEALS client are given below:
 <span class="title">Biblio data set</span></li>
 <ul>
 	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
-	<li>Suite-ID: <span class="testsuiteid">biblio-dataset</span></li>
-	<li>Version-ID: <span class="testsuiteid">biblio-dataset-r1</span></li>
-</ul>
-</div>
-</p>
-
-<!--p>
-<div class="testsuite">
-<span class="title">Jerm data set</span></li>
-<ul>
-	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
-	<li>Suite-ID: <span class="testsuiteid">jerm-dataset</span></li>
-	<li>Version-ID: <span class="testsuiteid">jerm-dataset-r1</span></li>
+	<li>Suite-ID: <span class="testsuiteid">2014-biblio</span></li>
+	<li>Version-ID: <span class="testsuiteid">2014-biblio-r1</span>, <span class="testsuiteid">2014-biblio-r2</span>, <span class="testsuiteid">2014-biblio-r3</span>, <span class="testsuiteid">2014-biblio-r4</span>, <span class="testsuiteid">2014-biblio-r5</span></li>
 </ul>
 </div>
 </p>
 
 <p>
 <div class="testsuite">
-<span class="title">Provenance data set</span></li>
+<span class="title">Cose data set</span></li>
 <ul>
 	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
-	<li>Suite-ID: <span class="testsuiteid">provenance-dataset</span></li>
-	<li>Version-ID: <span class="testsuiteid">provenance-dataset-r1</span></li>
+	<li>Suite-ID: <span class="testsuiteid">2014-cose</span></li>
+	<li>Version-ID: <span class="testsuiteid">2014-cose-r1</span>, <span class="testsuiteid">2014-cose-r2</span>, <span class="testsuiteid">2014-cose-r3</span>, <span class="testsuiteid">2014-cose-r4</span>, <span class="testsuiteid">2014-cose-r5</span></li>
 </ul>
 </div>
-</p-->
+</p>
 
 <p>
 <div class="testsuite">
-<span class="title">Finance data set</span></li>
+<span class="title">Dog data set</span></li>
 <ul>
 	<li>Repository: <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
-	<li>Suite-ID: <span class="testsuiteid">finance-dataset</span></li>
-	<li>Version-ID: <span class="testsuiteid">finance-dataset-r1</span></li>
+	<li>Suite-ID: <span class="testsuiteid">2014-dog</span></li>
+	<li>Version-ID: <span class="testsuiteid">2014-dog-r1</span>, <span class="testsuiteid">2014-dog-r2</span>, <span class="testsuiteid">2014-dog-r3</span>, <span class="testsuiteid">2014-dog-r4</span>, <span class="testsuiteid">2014-dog-r5</span></li>
 </ul>
 </div>
 </p>
