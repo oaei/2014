@@ -1,0 +1,371 @@
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Ontology Alignment Evaluation Initiative::MultiFarm</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">
+Ontology Alignment Evaluation Initiative - OAEI 2014 Campaign</a>
+<a href="http://oaei.ontologymatching.org/">
+        <img width="120px" src="../../../oaeismall.jpg" 
+                           style="float:right; margin-left: 15pt; border-style:none;">
+</a>
+
+<a href="http://www.seals-project.eu/">
+        <img width="120px" src="../../../seals-logo.jpg" 
+             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+</a>
+
+<a href="http://web.informatik.uni-mannheim.de/multifarm/">
+        <img width="120px" src="./../images/mf-logo.jpg" 
+             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+</a>
+ 
+</div>
+
+<h1>MultiFarm Results for OAEI 2014</h1>
+
+<p>
+<i>In this page one can find the results of the OAEI 2014 campaign for the MultiFarm track. 
+The details on this data set can be found at <a href="http://web.informatik.uni-mannheim.de/multifarm/">MultiFarm data set</a>.
+<font color="red">If you notice any kind of error (wrong numbers, incorrect information on a matching system, etc.)
+do not hesitate to contact us (for the mail see below in the last paragraph on this page).</font> </i></p>
+
+<h2>Experimental setting</h2>
+
+<p>
+For the 2014 campaign, part of the data set has been used for a kind of blind evaluation. This subset include all the pairs of matching tasks involving the edas and ekaw ontologies (resulting in 36x24 matching tasks), which were not used in previous campaigns. We refer to evaluation as <em>edas and ekaw based evaluation</em> in the following. Participants were able to test their systems on the freely available sub-set of matching tasks (<em>open evaluation</em>) (including reference alignments), available via the SEALS repository, which is composed of 36x25 tasks. 
+</p>
+
+<p>
+We distinguish two types of matching tasks : (i) those tasks where two different ontologies have been translated into different languages; and (ii) those tasks where the same ontology has been translated in different languages. For the tasks of type (ii), good results are not directly related to the use of specific techniques for dealing with ontologies in different natural languages, but on the ability to exploit the fact that both ontologies have an identical structure.
+</p>
+
+<p>
+This year, only 3 systems use specific cross-lingual methods : AML, LogMap and XMap. All of them integrate a translation module in their implementations. LogMap uses Google Translator API and pre-compiles a local dictionary in order to avoid multiple accesses to the Google server within the matching process. AML and XMap use Microsoft Translator, and AML adopts the same strategy of LogMap and computes a local dictionary. The translation step is performed before the matching step itself. 
+</p>
+
+<h2>Evaluation results</h2>
+
+<h3>Open evaluation</h3>
+
+<h4>Runtime</h4>
+
+<p>For both settings, the systems have been executed on a Debian Linux VM configured with four processors and 20GB of RAM running under a Dell PowerEdge T610 with 2*Intel Xeon Quad Core 2.26GHz E5607 processors, under Linux ProxMox 2 (Debian). All measurements are based on 1 run. Some exceptions were observed for MaasMtch, and it was not able to be executed under the same setting than the other systems. Thus, we do not report on execution time for this system.</p>
+
+<div align="center">
+  <img src="../images/time.png">
+</div>
+
+<h4>Overall results</h4>
+<p>
+The table below present the aggregated results for the open sub-set of MultiFarm, for the test cases of type (i) and (ii). These results have been computed using the Alignment API 4.6. We did not distinguish empty and erroneous alignments. We observe significant differences between the results obtained for each type of matching task, in terms of precision, for all systems, with lower differences in terms of recall. As we could expect, all systems implementing specific cross-lingual techniques generate the best results for test cases of type (i). A similar behavior has also been observed for the tests cases of type (ii), even if the specific strategies could have less impact due to the fact that the identical structure of the ontologies could also be exploited instead by the other systems. For cases of type (ii), while LogMap has the best precision (in detriment of recall), AML has similar results both in terms of precision and recall and outperforms the other systems in terms of F-measure (for both cases). The reader can refer to the <a href="http://om2014.ontologymatching.org/"> OAEI paper</a> for a more detailed discussion on these results. 
+</p>
+
+<table class="overall" align='center'>
+<caption>MultiFarm aggregated results per matcher (average), for each type of matching task -- different ontologies (i) and same ontologies (ii). Time is measured in minutes (time for completing the 36x25 matching tasks). Size indicates the average of the number of generated correspondences for each test type.</caption>
+<tr>
+  <td></td> 
+  <td></td> 
+  <td colspan="4" class="i">Different ontologies (i)</td>
+  <td colspan="4" class="ii">Same ontologies (ii)</td>
+</tr>
+<tr>
+  <td></td>
+  <td>System</td>
+  <td class="i">Size</td>
+  <td class="i">Precision</td>
+  <td class="i">F-measure</td>
+  <td class="i">Recall</td>
+  <td class="ii">Size</td>
+  <td class="ii">Precision</td>
+  <td class="ii">F-measure</td>
+  <td class="ii">Recall</td>
+</tr>
+
+<tr>
+<td rowspan="3" align="right"><b>Specific cross-lingual matchers</b></td>
+<td>AML</td>
+<td class="i-size"> 11.40</td>
+<td class="i"> .57  </td>
+<td class="i"> .54  </td>
+<td class="i"> .53  </td>
+<td class="ii-size"> 54.89</td>
+<td class="ii"> .95  </td>
+<td class="ii"> .62  </td>
+<td class="ii"> .48  </td> 
+</tr>
+
+<tr>
+<td>LogMap</td>
+<td class="i-size">5.04</td>
+<td class="i">.80 </td>
+<td class="i">.40 </td>
+<td class="i">.28 </td>
+<td class="ii-size">36.07 </td>
+<td class="ii">.94 </td>
+<td class="ii"> .41 </td>
+<td class="ii"> .27 </td>
+</tr>
+
+<tr>
+<td>XMap</td>
+<td class="i-size"> 110.79 </td>
+<td class="i"> .31 </td>
+<td class="i"> .35 </td>
+<td class="i"> .43 </td>
+<td class="ii-size"> 67.75  </td>
+<td class="ii"> .76 </td>
+<td class="ii"> .50 </td>
+<td class="ii"> .40 </td>
+</tr>
+
+<tr>
+<td rowspan="6" align="right"><b>Non-specific matchers</b></td>
+<td>AOT</td>
+<td class="i-size"> 106.29 </td>
+<td class="i"> .02 </td>
+<td class="i"> .04 </td>
+<td class="i"> .17 </td>
+<td class="ii-size"> 109.79 </td>
+<td class="ii"> .11 </td>
+<td class="ii"> .12 </td>
+<td class="ii"> .12</td>
+</tr>
+
+<tr>
+<td>AOTL</td>
+<td class="i-size"> 1.86</td>
+<td class="i"> .10 </td>
+<td class="i"> .03 </td>
+<td class="i"> .02 </td>
+<td class="ii-size"> 2.65</td>
+<td class="ii"> .27 </td>
+<td class="ii"> .02 </td>
+<td class="ii"> .01 </td>
+</tr>
+
+<tr>
+<td>LogMap-C</td>
+<td class="i-size"> 1.30   </td>
+<td class="i"> .15 </td>
+<td class="i"> .04 </td>
+<td class="i"> .02 </td>
+<td class="ii-size"> 3.52   </td>
+<td class="ii"> .31 </td>
+<td class="ii"> .02 </td>
+<td class="ii"> .01 </td>
+</tr>
+
+<tr>
+<td>LogMapLt</td> 
+<td class="i-size"> 1.73   </td>
+<td class="i"> .13 </td>
+<td class="i"> .04 </td>
+<td class="i"> .02 </td>
+<td class="ii-size"> 3.65   </td>
+<td class="ii"> .25 </td>
+<td class="ii"> .02 </td>
+<td class="ii"> .01 </td>
+</tr>
+
+<tr>
+<td>MaasMtch</td>
+<td class="i-size"> 3.16   </td>
+<td class="i"> .27 </td>
+<td class="i"> .15 </td>
+<td class="i"> .10 </td>
+<td class="ii-size"> 7.71   </td>
+<td class="ii"> .52 </td>
+<td class="ii"> .10 </td>
+<td class="ii"> .06 </td>
+</tr>
+
+<tr>
+<td>RSDLWB</td>     
+<td class="i-size"> 1.31   </td>
+<td class="i"> .16 </td>
+<td class="i"> .04 </td>
+<td class="i"> .02 </td>
+<td class="ii-size"> 2.41   </td>
+<td class="ii"> .34 </td>
+<td class="ii"> .02 </td>
+<td class="ii"> .01 </td>
+</tr>
+<table>
+
+<h4>Language specific results (type i) </h4>
+
+<p>Table below presents the results per pair of language, involving matching different ontologies (test cases of type i). As already observed for the best system last year (YAM++), the best results in terms of F-measure for AML has been observed for the pairs involving Czech -- cz-en (.63), cz-ru (.63), cz-es (.61), cz-nl (.60) -- followed of pairs involving English and Russian -- en-ru (.60). In the case of LogMap, for pairs involving English, Spanish -- en-es (.61) -- and Czech -- cz-en (.60) -- it generates its best scores, followed by en-pt (.56) and de-en (.56). As AML, top F-measure results for XMap are observed for the pair involving Czech -- cz-es (.50), cz-fr (.47), cz-pt (.46). However, when dealing with cases of type (ii), these systems generate best results for the pairs involving English, French, Portuguese and Spanish (including Dutch for LogMap). 
+</p>
+
+<p>
+For non-specific systems, most of them cannot deal with Chinese and Russian languages. All of them generate their best results for the pairs es-pt and de-en : AOT (es-pt .10), AOTL (de-en .19), LogMap-C (de-en .20), LogMap-Lt (es-pt .23) MaasMtch (de-en .37) and RSDLWB (es-pt .23), followed by es-fr, en-es and fr-nl. These systems take advantage of the similarities in the vocabulary for these languages in the matching task, in the absence of specific strategies. A similar result has been observed last year for non-specific systems, where 7 out of 10 cross-lingual systems generated their best results for the pair es-pt, followed by the pair de-en. On the other hand, although it is likely harder to find correspondences between cz-pt than es-pt, for some systems Czech is on pairs for the top-5 F-measure (cz-pt, for LogMap-C, LogMapLite and RSDLWB or cz-es for AOTL, LogMapLite and RSDLWB). It can be explained by the specific way systems combine their internal matching techniques (ontology structure, reasoning, coherence, linguistic similarities, etc).</p>
+
+<table border='2' frame='sides' rules='groups' align='center'">
+<colgroup align='center'/>
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<colgroup align='center' span='2' />
+<thead valign='top'>
+<tr>
+<th></th>
+<th colspan='2'>AML</th>
+<th colspan='2'>AOT</th>
+<th colspan='2'>AOTL</th>
+<th colspan='2'>LogMap</th>
+<th colspan='2'>LogMapC</th>
+<th colspan='2'>LogMapLt</th>
+<th colspan='2'>MaasMtch</th>
+<th colspan='2'>RSDLWB</th>
+<th colspan='2'>XMap</th>
+</tr>
+
+<tr><td align='center'></td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </td><td align='center'> Size </td><td align='center'> F-m. </tr>
+
+</thead>
+<tbody>
+<tr><td align='left'>cn-cz  </td><td align='center'>7.25</td><td align='center'>.45</td><td align='center'>106.30</td><td align='center'>.01</td><td align='left'>1.30</td><td align='center'>.00</td><td align='center'>2.05</td><td align='center'>.24</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>14.05</td><td align='center'>.29</tr>
+<tr><td align='left'>cn-de  </td><td align='center'>8.35</td><td align='center'>.49</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.35</td><td align='center'>.17</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.05</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>14.65</td><td align='center'>.28</tr>
+<tr><td align='left'>cn-en  </td><td align='center'>9.95</td><td align='center'>.55</td><td align='center'>106.30</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.85</td><td align='center'>.23</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.10</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>15.50</td><td align='center'>.26</tr>
+<tr><td align='left'>cn-es  </td><td align='center'>1.05</td><td align='center'>.54</td><td align='center'>106.30</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.85</td><td align='center'>.20</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>13.60</td><td align='center'>.30</tr>
+<tr><td align='left'>cn-fr  </td><td align='center'>9.65</td><td align='center'>.49</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>2.05</td><td align='center'>.19</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>86.10</td><td align='center'>.01</tr>
+<tr><td align='left'>cn-nl  </td><td align='center'>6.20</td><td align='center'>.38</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.18</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.10</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>15.25</td><td align='center'>.25</tr>
+<tr><td align='left'>cn-pt  </td><td align='center'>9.65</td><td align='center'>.51</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.75</td><td align='center'>.23</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>12.80</td><td align='center'>.25</tr>
+<tr><td align='left'>cn-ru  </td><td align='center'>3.60</td><td align='center'>.40</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>2.50</td><td align='center'>.27</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>3145.15</td><td align='center'>.01</tr>
+<tr><td align='left'>cz-de  </td><td align='center'>11.25</td><td align='center'>.53</td><td align='center'>106.25</td><td align='center'>.04</td><td align='center'>1.45</td><td align='center'>.02</td><td align='center'>5.75</td><td align='center'>.46</td><td align='center'>1.60</td><td align='center'>.06</td><td align='center'>2.15</td><td align='center'>.09</td><td align='center'>4.00</td><td align='center'>.26</td><td align='center'>1.75</td><td align='center'>.09</td><td align='center'>15.90</td><td align='center'>.41</tr>
+<tr><td align='left'>cz-en  </td><td align='center'>13.15</td><td align='center'>.63</td><td align='center'>106.30</td><td align='center'>.05</td><td align='center'>2.00</td><td align='center'>.04</td><td align='center'>7.90</td><td align='center'>.60</td><td align='center'>1.25</td><td align='center'>.04</td><td align='center'>1.70</td><td align='center'>.04</td><td align='center'>4.65</td><td align='center'>.28</td><td align='center'>1.30</td><td align='center'>.04</td><td align='center'>18.70</td><td align='center'>.41</tr>
+<tr><td align='left'>cz-es  </td><td align='center'>13.40</td><td align='center'>.61</td><td align='center'>106.30</td><td align='center'>.04</td><td align='center'>2.10</td><td align='center'>.11</td><td align='center'>7.65</td><td align='center'>.47</td><td align='center'>1.50</td><td align='center'>.07</td><td align='center'>2.20</td><td align='center'>.11</td><td align='center'>3.85</td><td align='center'>.25</td><td align='center'>1.80</td><td align='center'>.11</td><td align='center'>16.70</td><td align='center'>.50</tr>
+<tr><td align='left'>cz-fr  </td><td align='center'>13.00</td><td align='center'>.55</td><td align='center'>106.30</td><td align='center'>.04</td><td align='center'>1.40</td><td align='center'>.01</td><td align='center'>5.05</td><td align='center'>.44</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.50</td><td align='center'>.01</td><td align='center'>2.90</td><td align='center'>.17</td><td align='center'>1.10</td><td align='center'>.01</td><td align='center'>16.75</td><td align='center'>.47</tr>
+<tr><td align='left'>cz-nl  </td><td align='center'>12.20</td><td align='center'>.60</td><td align='center'>106.30</td><td align='center'>.05</td><td align='center'>1.55</td><td align='center'>.04</td><td align='center'>7.25</td><td align='center'>.52</td><td align='center'>1.15</td><td align='center'>.02</td><td align='center'>1.65</td><td align='center'>.04</td><td align='center'>4.65</td><td align='center'>.27</td><td align='center'>1.25</td><td align='center'>.04</td><td align='center'>14.40</td><td align='center'>.02</tr>
+<tr><td align='left'>cz-pt  </td><td align='center'>13.25</td><td align='center'>.59</td><td align='center'>106.30</td><td align='center'>.04</td><td align='center'>1.90</td><td align='center'>.08</td><td align='center'>6.95</td><td align='center'>.51</td><td align='center'>1.60</td><td align='center'>.09</td><td align='center'>2.35</td><td align='center'>.13</td><td align='center'>3.20</td><td align='center'>.22</td><td align='center'>1.95</td><td align='center'>.13</td><td align='center'>16.05</td><td align='center'>.46</tr>
+<tr><td align='left'>cz-ru  </td><td align='center'>1.70</td><td align='center'>.63</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>5.65</td><td align='center'>.47</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>17.25</td><td align='center'>.41</tr>
+<tr><td align='left'>de-en  </td><td align='center'>12.85</td><td align='center'>.56</td><td align='center'>106.30</td><td align='center'>.06</td><td align='center'>4.35</td><td align='center'>.19</td><td align='center'>6.75</td><td align='center'>.56</td><td align='center'>2.50</td><td align='center'>.20</td><td align='center'>2.90</td><td align='center'>.20</td><td align='center'>7.15</td><td align='center'>.37</td><td align='center'>2.50</td><td align='center'>.20</td><td align='center'>17.00</td><td align='center'>.40</tr>
+<tr><td align='left'>de-es  </td><td align='center'>12.70</td><td align='center'>.52</td><td align='center'>106.25</td><td align='center'>.05</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>5.50</td><td align='center'>.43</td><td align='center'>1.85</td><td align='center'>.09</td><td align='center'>1.80</td><td align='center'>.06</td><td align='center'>3.90</td><td align='center'>.28</td><td align='center'>1.40</td><td align='center'>.06</td><td align='center'>13.45</td><td align='center'>.43</tr>
+<tr><td align='left'>de-fr  </td><td align='center'>13.35</td><td align='center'>.51</td><td align='center'>106.30</td><td align='center'>.04</td><td align='center'>1.65</td><td align='center'>.04</td><td align='center'>3.75</td><td align='center'>.34</td><td align='center'>1.15</td><td align='center'>.02</td><td align='center'>1.65</td><td align='center'>.04</td><td align='center'>4.05</td><td align='center'>.24</td><td align='center'>1.25</td><td align='center'>.04</td><td align='center'>14.45</td><td align='center'>.41</tr>
+<tr><td align='left'>de-nl  </td><td align='center'>1.25</td><td align='center'>.49</td><td align='center'>106.30</td><td align='center'>.06</td><td align='center'>1.90</td><td align='center'>.04</td><td align='center'>5.15</td><td align='center'>.44</td><td align='center'>1.25</td><td align='center'>.03</td><td align='center'>1.75</td><td align='center'>.04</td><td align='center'>5.05</td><td align='center'>.25</td><td align='center'>1.35</td><td align='center'>.04</td><td align='center'>14.90</td><td align='center'>.33</tr>
+<tr><td align='left'>de-pt  </td><td align='center'>12.00</td><td align='center'>.50</td><td align='center'>106.30</td><td align='center'>.03</td><td align='center'>1.70</td><td align='center'>.04</td><td align='center'>4.95</td><td align='center'>.44</td><td align='center'>1.40</td><td align='center'>.06</td><td align='center'>1.90</td><td align='center'>.07</td><td align='center'>2.65</td><td align='center'>.17</td><td align='center'>1.50</td><td align='center'>.07</td><td align='center'>13.45</td><td align='center'>.39</tr>
+<tr><td align='left'>de-ru  </td><td align='center'>8.55</td><td align='center'>.48</td><td align='center'>106.25</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>3.40</td><td align='center'>.32</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.05</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>16.30</td><td align='center'>.36</tr>
+<tr><td align='left'>en-es  </td><td align='center'>13.60</td><td align='center'>.59</td><td align='center'>106.30</td><td align='center'>.07</td><td align='center'>2.70</td><td align='center'>.04</td><td align='center'>8.50</td><td align='center'>.61</td><td align='center'>1.70</td><td align='center'>.10</td><td align='center'>1.70</td><td align='center'>.04</td><td align='center'>5.85</td><td align='center'>.33</td><td align='center'>1.30</td><td align='center'>.04</td><td align='center'>15.75</td><td align='center'>.46</tr>
+<tr><td align='left'>en-fr  </td><td align='center'>13.75</td><td align='center'>.54</td><td align='center'>106.30</td><td align='center'>.06</td><td align='center'>4.40</td><td align='center'>.10</td><td align='center'>5.60</td><td align='center'>.50</td><td align='center'>1.55</td><td align='center'>.06</td><td align='center'>1.80</td><td align='center'>.04</td><td align='center'>6.65</td><td align='center'>.33</td><td align='center'>1.25</td><td align='center'>.04</td><td align='center'>17.30</td><td align='center'>.42</tr>
+<tr><td align='left'>en-nl  </td><td align='center'>12.30</td><td align='center'>.57</td><td align='center'>106.25</td><td align='center'>.07</td><td align='center'>3.95</td><td align='center'>.07</td><td align='center'>7.10</td><td align='center'>.53</td><td align='center'>1.65</td><td align='center'>.05</td><td align='center'>2.30</td><td align='center'>.10</td><td align='center'>6.35</td><td align='center'>.33</td><td align='center'>1.60</td><td align='center'>.07</td><td align='center'>18.25</td><td align='center'>.38</tr>
+<tr><td align='left'>en-pt  </td><td align='center'>13.20</td><td align='center'>.58</td><td align='center'>106.30</td><td align='center'>.07</td><td align='center'>2.60</td><td align='center'>.05</td><td align='center'>7.30</td><td align='center'>.56</td><td align='center'>1.40</td><td align='center'>.06</td><td align='center'>1.85</td><td align='center'>.06</td><td align='center'>3.85</td><td align='center'>.23</td><td align='center'>1.40</td><td align='center'>.06</td><td align='center'>16.45</td><td align='center'>.44</tr>
+<tr><td align='left'>en-ru  </td><td align='center'>11.20</td><td align='center'>.60</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>4.65</td><td align='center'>.37</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>21.30</td><td align='center'>.38</tr>
+<tr><td align='left'>es-fr  </td><td align='center'>14.55</td><td align='center'>.57</td><td align='center'>106.30</td><td align='center'>.09</td><td align='center'>1.60</td><td align='center'>.01</td><td align='center'>5.95</td><td align='center'>.45</td><td align='center'>1.40</td><td align='center'>.06</td><td align='center'>1.50</td><td align='center'>.01</td><td align='center'>4.85</td><td align='center'>.30</td><td align='center'>1.10</td><td align='center'>.01</td><td align='center'>93.85</td><td align='center'>.02</tr>
+<tr><td align='left'>es-nl  </td><td align='center'>13.35</td><td align='center'>.59</td><td align='center'>106.30</td><td align='center'>.05</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>7.15</td><td align='center'>.41</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>4.45</td><td align='center'>.20</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>16.40</td><td align='center'>.45</tr>
+<tr><td align='left'>es-pt  </td><td align='center'>13.45</td><td align='center'>.57</td><td align='center'>106.30</td><td align='center'>.10</td><td align='center'>3.40</td><td align='center'>.18</td><td align='center'>8.20</td><td align='center'>.51</td><td align='center'>3.00</td><td align='center'>.20</td><td align='center'>3.95</td><td align='center'>.23</td><td align='center'>9.35</td><td align='center'>.36</td><td align='center'>3.55</td><td align='center'>.23</td><td align='center'>18.35</td><td align='center'>.43</tr>
+<tr><td align='left'>es-ru  </td><td align='center'>12.05</td><td align='center'>.55</td><td align='center'>106.30</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>6.55</td><td align='center'>.43</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>17.30</td><td align='center'>.43</tr>
+<tr><td align='left'>fr-nl  </td><td align='center'>12.60</td><td align='center'>.55</td><td align='center'>106.30</td><td align='center'>.06</td><td align='center'>3.15</td><td align='center'>.12</td><td align='center'>4.45</td><td align='center'>.40</td><td align='center'>1.90</td><td align='center'>.11</td><td align='center'>2.40</td><td align='center'>.12</td><td align='center'>4.65</td><td align='center'>.29</td><td align='center'>2.00</td><td align='center'>.13</td><td align='center'>17.70</td><td align='center'>.42</tr>
+<tr><td align='left'>fr-pt  </td><td align='center'>14.05</td><td align='center'>.55</td><td align='center'>106.30</td><td align='center'>.06</td><td align='center'>1.50</td><td align='center'>.00</td><td align='center'>5.35</td><td align='center'>.48</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>3.15</td><td align='center'>.16</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>17.55</td><td align='center'>.43</tr>
+<tr><td align='left'>fr-ru  </td><td align='center'>11.50</td><td align='center'>.53</td><td align='center'>106.30</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>3.95</td><td align='center'>.36</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>17.25</td><td align='center'>.39</tr>
+<tr><td align='left'>nl-pt  </td><td align='center'>12.65</td><td align='center'>.57</td><td align='center'>106.30</td><td align='center'>.04</td><td align='center'>1.55</td><td align='center'>.01</td><td align='center'>6.00</td><td align='center'>.46</td><td align='center'>1.10</td><td align='center'>.01</td><td align='center'>1.50</td><td align='center'>.01</td><td align='center'>3.00</td><td align='center'>.07</td><td align='center'>1.10</td><td align='center'>.01</td><td align='center'>16.25</td><td align='center'>.42</tr>
+<tr><td align='left'>nl-ru  </td><td align='center'>9.90</td><td align='center'>.52</td><td align='center'>106.30</td><td align='center'>.01</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>4.95</td><td align='center'>.38</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.10</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>19.40</td><td align='center'>.41</tr>
+<tr><td align='left'>pt-ru  </td><td align='center'>11.00</td><td align='center'>.52</td><td align='center'>106.30</td><td align='center'>.00</td><td align='center'>1.30</td><td align='center'>.00</td><td align='center'>5.25</td><td align='center'>.41</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.40</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>1.00</td><td align='center'>.00</td><td align='center'>16.95</td><td align='center'>.40</tr>
+</tbody>
+<caption>MultiFarm results per pair of languages (H-mean for F-measure) and size of generated alignments (average), for the test cases of type (i)</caption>
+</table>
+
+<h4>Comparison with previous years</h4>
+
+<p>Table below presents a comparison, in terms of F-measure, of the systems implementing some cross-lingual strategy in at least one OAEI campaign. For the results marked with one *, the corresponding system version has not implemented specific strategies for the corresponding year. Best F-measures for cases (i) and (ii) over the years are indicated in bold face.</p>
+
+<div align="center">
+  <img src="../images/comparison.png">
+</div>
+
+<h4>Generated alignments and additional table of results</h4>
+
+<p>You can download the complete set of <a href="http://www.irit.fr/~Cassia.Trojahn/OAEI2014/alignments-multifarm-OAEI-2014.zip">generated alignments</a>. These alignments have been generated by executing the tools with the help of the SEALS infrastructure. All results presented above were based on these alignments. You can download as well additional <a href="http://www.irit.fr/~Cassia.Trojahn/OAEI2014/tables-multifarm-results-OAEI-2014.zip">tables of results</a> (including precision and recall for each pair of languages), for both types of matching task (i) and (ii).<p>
+
+<h3>Edas and ekaw based evaluation</h3>
+
+<h4>Overall results</h4>
+
+<p>This year we have included edas and ekaw in a (pseudo) blind setting. In fact, this sub set was, two years ago, by error, available on the MultiFarm web page. Since that, we have removed it from there and it is not available as well for the participants via the SEALS repositories. However, we can not guarantee that the participants have not used this data set for their tests.</p>
+
+<p>We evaluate this subset on the systems implementing specific cross-lingual strategies. The tools run in the SEALS platform using locally stored ontologies. Table below presents the results for AML and LogMap. Using this setting, XMap has launched exceptions for almost all pairs and its results could not be reported for this sub set. These internal exceptions were due to the fact that the system exceeded the limit of accesses to the translator. While AML includes in its local dictionaries the automatic translations for the two ontologies, it is not the case for LogMap (real blind case). This can explain the similar results obtained by AML in both settings. However, LogMap has encountered many problems for accessing Google translation server from our server, what explain the decrease in its results and the increase in runtime (besides the fact that this data set is slightly bigger than the open data set in terms of ontology elements). Overall, for cases of type (ii) -- remarking the particular case of AML -- the systems maintained their performance with respect to the open setting.</p>
+
+<table class="overall" align='center'>
+<caption>MultiFarm aggregated results per matcher for the edas and ekaw based evaluation, for each type of matching task -- different ontologies (i) and same ontologies (ii). Time, in minutes, for completing the 36x24 matching task.</caption>
+<tr>
+  <td colspan="2"></td> 
+  <td colspan="4" class="i">Different ontologies (i)</td>
+  <td colspan="4" class="ii">Same ontologies (ii)</td>
+</tr>
+<tr>
+  <td>System</td>
+  <td>Time</td>
+  <td class="i">Size</td>
+  <td class="i">Precision</td>
+  <td class="i">F-measure</td>
+  <td class="i">Recall</td>
+  <td class="ii">Size</td>
+  <td class="ii">Precision</td>
+  <td class="ii">F-measure</td>
+  <td class="ii">Recall</td>
+</tr>
+
+<tr>
+<td>AML</td>
+<td class="i"> 14      </td>
+<td class="i-size"> 12.82   </td>
+<td class="i"> .55     </td>
+<td class="i"> .47     </td>
+<td class="i"> .42     </td>
+<td class="ii-size"> 64.59   </td>
+<td class="ii"> .94     </td>
+<td class="ii"> .62     </td>
+<td class="ii"> .46     </td> 
+</tr>
+
+<tr>
+<td>LogMap</td>
+<td class="i"> 219    </td>
+<td class="i-size">  5.21   </td>
+<td class="i"> .77     </td>
+<td class="i"> .33     </td>
+<td class="i"> .22     </td>
+<td class="ii-size"> 71.13   </td>
+<td class="ii"> .19     </td>
+<td class="ii"> .14     </td>
+<td class="ii"> .11     </td> 
+</tr>
+
+<tr>
+<td>XMap</td>
+<td class="i"> -   </td>
+<td class="i"> -   </td>
+<td class="i"> -   </td>
+<td class="i"> -   </td>
+<td class="i"> -   </td>
+<td class="ii"> -   </td>
+<td class="ii"> -   </td>
+<td class="ii"> -   </td>
+<td class="ii"> -   </td> 
+</tr>
+<table>
+
+<h4>Generated alignments and additional table of results</h4>
+
+<p>You can download the complete set of <a href="">generated alignments</a> for the blind evaluation. These alignments have been generated by executing the tools with the help of the SEALS infrastructure. All results presented above were based on these alignments. You can download as well additional <a href="">tables of results</a> (including precision and recall for each pair of languages), for both types of matching task (i) and (ii).<p>
+
+<h3>References</h3>
+
+<p>[1] Christian Meilicke, Raul Garcia-Castro, Fred Freitas, Willem Robert van Hage, Elena Montiel-Ponsoda, Ryan Ribeiro de Azevedo, Heiner Stuckenschmidt, Ondrej Svab-Zamazal, Vojtech Svatek, Andrei Tamilin, Cassia Trojahn, Shenghui Wang. MultiFarm: A Benchmark for Multilingual Ontology Matching. Accepted for publication at the Journal of Web Semantics. </p>
+
+<p>An authors version of the paper can be found at the <a href="http://web.informatik.uni-mannheim.de/multifarm/index.html">MultiFarm homepage</a>, where the data set is described in details.</p>
+
+</p><h3>Contact</h3>
+
+<p>This track is organised by Cassia Trojahn dos Santos, with the help of Roger Granada in 2014. If you have any problems working with the ontologies, any questions or suggestions, feel free to write an email to cassia [.] trojahn [at] irit [.] fr.</p>
+
+</body></html>
+
