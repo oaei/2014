@@ -15,7 +15,7 @@ table { border:solid 1px }
 <!-- array containg all data -->
 var data = new Array( 
 "AML", "0.913**","0.85", "0.735**","0.64", "0.801**","0.73", "2.286", "4.667", "0.497","18624",
-"AML-bk", "0.912**", "0.87","0.627*","0.58", "0.730**","0.7", "1.571", "5.048", "0.453","13925",
+<!--"AML-bk", "0.912**", "0.87","0.627*","0.58", "0.730**","0.7", "1.571", "5.048", "0.453","13925",-->
 "HerTUDA","0.790","0.74","0.497","0.5","0.582","0.6","1.952", "10.333","0.996","15152",
 "LogMap","0.888*","0.8","0.639","0.59","0.729*","0.68","2.571", "1.524","0.391","29908",
 "WeSeE","0.734**","0.85","0.404","0.47","0.473","0.61","1.667","3.810","0.447","1256894"
@@ -161,9 +161,6 @@ function writeTable(Array) {
 	  else {
           content += "<tr bgcolor=\"FFDDFF\">";
       }
-	  if(Array[i * columns] == data[7]) {
-          content += "<tr bgcolor=\"DCDCDC\">";
-      } 
 	  if(Array[i * columns] == data[14]) {
           content += "<tr bgcolor=\"DCDCDC\">";
       } 
@@ -289,19 +286,15 @@ Moreover, the Conference set has a suitable size such that most of the systems c
 <p>
 The interactive matching track was evaluated at OAEI 2014 for the second time. The goal of this evaluation is to simulate interactive matching (Paulheim et al., 2013), 
 where a human expert is involved to validate mappings found by the matching system. In the evaluation, we look at how interacting with the user improves the matching results.
-For the evaluation, we use the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">conference dataset<a/> with the ra1 alignment, where there is quite a bit of room for improvement, with the best fully automatic, 
-i.e., non-interactive matchers achieve an F-measure of 74%. The SEALS client was modified to allow interactive matchers to ask an oracle, which emulates a (perfect) user. 
+For the evaluation, we use the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">conference dataset<a/> with the ra1 alignment, where there is quite a bit of room for improvement, with the best fully automatic, i.e., non-interactive matchers achieve an F-measure of 74%. The SEALS client was modified to allow interactive matchers to ask an oracle, which emulates a (perfect) user. 
 The interactive matcher can present a correspondence to the oracle, which then tells the user whether the correspondence is right or wrong.
 All matchers participating in the interactive track support both interactive and non-interactive matching. This allows us to analyze how much benefit the interaction brings for the individual matchers.
 </p>
 <p>
-Overall, five matchers participated in the interactive matching track: <i>AML</i> and <i>AML-bk</i>, <i>Hertuda</i>, <i>LogMap</i>, and <i>WeSeE-Match</i>. The systems AML and LogMap have been further developed compared to last year, the other three ones are the same as last year. All of them implement interactive strategies that run entirely as a post-processing step to the automatic matching, i.e., take the alignment produced by the base matcher and try to refine it by selecting a suitable subset.
+Overall, four matchers participated in the interactive matching track: <i>AML</i>, <i>Hertuda</i>, <i>LogMap</i>, and <i>WeSeE-Match</i>. The systems AML and LogMap have been further developed compared to last year, the other three ones are the same as last year. All of them implement interactive strategies that run entirely as a post-processing step to the automatic matching, i.e., take the alignment produced by the base matcher and try to refine it by selecting a suitable subset.
 </p>
 <p>
-AML and AML-bk present all correspondences below a certain confidence threshold to the oracle, starting with the highest confidence values. They stop adding references once the false positive rate exceeds a certain threshold. 
-Similarly, LogMap checks all questionable correspondences using the oracle. Hertuda and WeSeE-Match try to adaptively set an optimal threshold for cutting of mappings. 
-They perform a binary search in the space of possible thresholds, presenting a correspondence of average confidence to the oracle first. 
-If the result is positive, the search is continued with a higher threshold, otherwise with a lower threshold.
+AML asks the oracle if the similarity variance between the matching algorithms AML employs is significant. Further, an alignment repair step is also performed interactively. Last year, AML presented all correspondences below a certain confidence threshold to the oracle, starting with the highest confidence values. LogMap checks all questionable correspondences using the oracle. Hertuda and WeSeE-Match try to adaptively set an optimal threshold for cutting of mappings. They perform a binary search in the space of possible thresholds, presenting a correspondence of average confidence to the oracle first. If the result is positive, the search is continued with a higher threshold, otherwise with a lower threshold.
 </p>
 
 
@@ -316,7 +309,7 @@ Table 1: Results of the interactive matching track. Statistically significant di
 Furthermore, we report the average number of interactions, showing both the positive and negative examples presented to the oracle and the average proportion between number of interactions and the size of the according reference alignment.
 
 <p>
-The results are depicted in Table 1. The biggest improvement in F-measure, as well as the best overall result is achieved by AML, which increases its F-measure by seven percentage points (compared to the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">non-interactive results</a>). Furthermore, AML and AML-bk show a statistically significant increase in recall as well as precision, while all the other tools except for Hertuda show a significant increase in precision. The increase in precision is in all cases, except for AML, higher than the increase of recall. At the same time, LogMap has the lowest number of interactions with the oracle, which shows that it also makes efficient use of the oracle. While HerTUDA asks on average almost the whole amount of correspondences in the reference alignment, LogMap has around 0.4 interactions per correspondence in the reference alignment. In a truly interactive setting, the number of interactions would mean that the manual effort is minimized.
+The results are depicted in Table 1. The biggest improvement in F-measure, as well as the best overall result is achieved by AML, which increases its F-measure by seven percentage points (compared to the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">non-interactive results</a>). Furthermore, AML show a statistically significant increase in recall as well as precision, while all the other tools except for Hertuda show a significant increase in precision. The increase in precision is in all cases, except for AML, higher than the increase of recall. At the same time, LogMap has the lowest number of interactions with the oracle, which shows that it also makes efficient use of the oracle. While HerTUDA asks on average almost the whole amount of correspondences in the reference alignment, LogMap has around 0.4 interactions per correspondence in the reference alignment. In a truly interactive setting, the number of interactions would mean that the manual effort is minimized.
 </p>
 <p>
 On the other hand, Hertuda and WeSeE even show a decrease in recall, which cannot compensate for the increase in precision. Thus, we conclude that their strategy is not as effective than those of the other participants.
