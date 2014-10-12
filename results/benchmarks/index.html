@@ -1,0 +1,1747 @@
+<html>
+<head>
+<title>Ontology Alignment Evaluation Initiative 2014::Benchmarks results</title>
+<link rel="stylesheet" type="text/css" href="../../style.css" />
+
+<style type="text/css">
+td { text-align:center; }
+td.text { text-align:left; }
+td.res { text-align: left; }
+td.important {
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+}
+td.bleft { border-left: 1px solid black; }
+td.right { border-right: 1px solid black; }
+tr.header td  { background-color:#CCC; }
+tr.odd td  { background-color:#FFD; }
+tr.even td  { background-color:#FDF }
+tr.break td  { background-color:#EEE; }
+span.small { font-size:smaller; }
+caption { caption-side:bottom; } 
+</style>
+
+</head>
+<body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2011.5/">Ontology
+  Alignment Evaluation Initiative - OAEI 2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+<img width="150px" src="../../../oaeismall.jpg" style="float:right; margin-left: 15pt; border-style:none;"/></a>
+  <a href="http://www.seals-project.eu/">
+<img  width="150px" src="../../../seals-logo.jpg" style="clear:right;float:right; margin-left: 15pt; border-style:none;"/></a>
+</div>
+
+<h1>Preliminary benchmark results for OAEI 2014</h1>
+
+<p>In the following, we present the results of the OAEI 2014 evaluation of the benchmarks track.</p>
+
+<h2>Experimental setting</h2>
+
+<p>
+All tests have been run entirely from the SEALS platform with the
+strict same protocol.
+</p>
+<p>
+This year we run a campaign with <a href="../../benchmarks/index.html">three new generated tests</a>.
+We did not run this year scalability tests.
+</p>
+
+<h2>Participation</h2>
+
+<p>
+We run the experiments on a Debian Linux virtual machine configured with four processors and 8GB of RAM running under a
+Dell PowerEdge T610 with 2*Intel Xeon Quad Core 2.26GHz E5607 processors and 32GB of RAM, under Linux ProxMox 2 (Debian).
+</p>
+<p>
+All matchers where run under the SEALS client using Java 1.7 and a
+maximum heap size of 8GB (which has been necessary for the larger
+tests, i.e., dog).
+No timeout was explicitly set.
+</p>
+<p>
+Reported figures are the average of 5 runs. As has already been shown
+in [1], there is not much variance in compliance measures across runs.
+This is not necessarily the case for time measurements so we report
+standard deviations with time measurements.
+</p>
+
+<p>
+From the 13 systems listed in the <a href="../index.html">2014 final results page</a>, 10 systems participated in this track.
+A few of these systems encountered problems:
+<ul>
+<li>RSDLWB on cose</li>
+<li>OMReasoner on dog</li>
+</ul>
+We did not investigate these problems.
+</p>
+
+<h2>Raw results</h2>
+
+<p>
+You can obtain the detailed results, tests by tests, by clicking on
+the test run number.
+</p>
+<table border='2' frame='sides' rules='groups'>
+<colgroup align='center' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<colgroup align='center' span='3' />
+<thead valign='top'><tr><th>algo</th>
+<th colspan='3'>refalign</th>
+<th colspan='3'>edna</th>
+<th colspan='3'>AOT_2014</th>
+<th colspan='3'>AOTL</th>
+<th colspan='3'>LogMapLite</th>
+<th colspan='3'>LogMap-C</th>
+<th colspan='3'>LogMap</th>
+<th colspan='3'>MaasMtch</th>
+<th colspan='3'>AML</th>
+<th colspan='3'>XMap2</th>
+<th colspan='3'>RSDLWB</th>
+<th colspan='3'>OMReasoner</th>
+</tr></thead><tbody><tr><td>test</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+<td>Prec.</td>
+<td>FMeas.</td>
+<td>Rec.</td>
+</tr></tbody><tbody>
+<tr bgcolor="yellow"><td>biblio</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.80</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.85</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.42</td>
+<td>0.41</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/1.html">1</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.81</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.85</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.42</td>
+<td>0.41</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.91</td>
+<td>0.54</td>
+<td>0.38</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="biblio/2.html">2</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.81</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.85</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.41</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.39</td>
+<td>0.40</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.40</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="biblio/3.html">3</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.80</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.84</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.43</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.41</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.92</td>
+<td>0.56</td>
+<td>0.40</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.41</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.49</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/4.html">4</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.80</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.85</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.42</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.97</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/5.html">5</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.35</td>
+<td>0.41</td>
+<td>0.50</td>
+<td>0.80</td>
+<td>0.64</td>
+<td>0.53</td>
+<td>0.84</td>
+<td>0.65</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.43</td>
+<td>0.42</td>
+<td>0.41</td>
+<td>0.41</td>
+<td>0.41</td>
+<td>0.41</td>
+<td>0.97</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.39</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr bgcolor="yellow"><td>biblio: weighted</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.90</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.89</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.37</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.37</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/1-w.html">1</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.90</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.89</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.38</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.38</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.55</td>
+<td>0.38</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/2-w.html">2</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.90</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.90</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.37</td>
+<td>0.40</td>
+<td>0.38</td>
+<td>0.37</td>
+<td>0.97</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.56</td>
+<td>0.40</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.40</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="biblio/3-w.html">3</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.89</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.88</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.42</td>
+<td>0.39</td>
+<td>0.36</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.36</td>
+<td>0.98</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.56</td>
+<td>0.40</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.41</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.49</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="biblio/4-w.html">4</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.90</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.89</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.37</td>
+<td>0.41</td>
+<td>0.39</td>
+<td>0.37</td>
+<td>0.98</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+
+<tr><td><a href="biblio/5-w.html">5</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.58</td>
+<td>0.54</td>
+<td>0.50</td>
+<td>0.90</td>
+<td>0.67</td>
+<td>0.53</td>
+<td>0.89</td>
+<td>0.66</td>
+<td>0.53</td>
+<td>0.43</td>
+<td>0.46</td>
+<td>0.50</td>
+<td>0.41</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.40</td>
+<td>0.40</td>
+<td>0.39</td>
+<td>0.97</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.94</td>
+<td>0.56</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.57</td>
+<td>0.39</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.50</td>
+<td>0.73</td>
+<td>0.59</td>
+<td>0.50</td>
+</tr>
+
+<tr bgcolor="yellow"><td>cose</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.39</td>
+<td>0.41</td>
+<td>0.43</td>
+<td>0.38</td>
+<td>0.41</td>
+<td>0.45</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.28</td>
+<td>0.17</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+
+<tr><td><a href="cose/1.html">1</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.38</td>
+<td>0.40</td>
+<td>0.42</td>
+<td>0.38</td>
+<td>0.42</td>
+<td>0.47</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.27</td>
+<td>0.15</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="cose/2.html">2</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.39</td>
+<td>0.42</td>
+<td>0.45</td>
+<td>0.38</td>
+<td>0.41</td>
+<td>0.45</td>
+<td>0.98</td>
+<td>0.47</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.26</td>
+<td>0.15</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="cose/3.html">3</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.38</td>
+<td>0.40</td>
+<td>0.42</td>
+<td>0.38</td>
+<td>0.40</td>
+<td>0.43</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.45</td>
+<td>0.29</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+
+<tr><td><a href="cose/4.html">4</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.39</td>
+<td>0.42</td>
+<td>0.46</td>
+<td>0.38</td>
+<td>0.42</td>
+<td>0.47</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.19</td>
+<td>0.10</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="cose/5.html">5</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.44</td>
+<td>0.47</td>
+<td>0.50</td>
+<td>0.69</td>
+<td>0.58</td>
+<td>0.50</td>
+<td>0.94</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.39</td>
+<td>0.40</td>
+<td>0.42</td>
+<td>0.38</td>
+<td>0.40</td>
+<td>0.43</td>
+<td>0.98</td>
+<td>0.47</td>
+<td>0.31</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.24</td>
+<td>0.14</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+
+<tr bgcolor="yellow"><td>cose: weighted</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.45</td>
+<td>0.40</td>
+<td>0.35</td>
+<td>0.45</td>
+<td>0.40</td>
+<td>0.37</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.45</td>
+<td>1.00</td>
+<td>0.28</td>
+<td>0.17</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+<tr><td><a href="cose/1-w.html">1</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.45</td>
+<td>0.39</td>
+<td>0.34</td>
+<td>0.45</td>
+<td>0.41</td>
+<td>0.38</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.45</td>
+<td>1.00</td>
+<td>0.27</td>
+<td>0.15</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="cose/2-w.html">2</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.45</td>
+<td>0.40</td>
+<td>0.36</td>
+<td>0.44</td>
+<td>0.40</td>
+<td>0.37</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.45</td>
+<td>1.00</td>
+<td>0.26</td>
+<td>0.15</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="cose/3-w.html">3</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.44</td>
+<td>0.38</td>
+<td>0.34</td>
+<td>0.45</td>
+<td>0.39</td>
+<td>0.35</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.45</td>
+<td>1.00</td>
+<td>0.45</td>
+<td>0.29</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="cose/4-w.html">4</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.44</td>
+<td>0.40</td>
+<td>0.37</td>
+<td>0.44</td>
+<td>0.41</td>
+<td>0.38</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.46</td>
+<td>1.00</td>
+<td>0.19</td>
+<td>0.10</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+<tr><td><a href="cose/5-w.html">5</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.72</td>
+<td>0.59</td>
+<td>0.50</td>
+<td>0.84</td>
+<td>0.63</td>
+<td>0.50</td>
+<td>0.96</td>
+<td>0.65</td>
+<td>0.50</td>
+<td>0.37</td>
+<td>0.43</td>
+<td>0.50</td>
+<td>0.45</td>
+<td>0.39</td>
+<td>0.34</td>
+<td>0.45</td>
+<td>0.39</td>
+<td>0.35</td>
+<td>0.98</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.59</td>
+<td>0.51</td>
+<td>0.45</td>
+<td>1.00</td>
+<td>0.24</td>
+<td>0.14</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.50</td>
+</tr>
+
+
+<tr bgcolor="yellow"><td>dog</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.62</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.98</td>
+<td>0.15</td>
+<td>0.08</td>
+<td>0.96</td>
+<td>0.15</td>
+<td>0.08</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.73</td>
+<td>0.58</td>
+<td>1.00</td>
+<td>0.32</td>
+<td>0.20</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/1.html">1</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.62</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.98</td>
+<td>0.18</td>
+<td>0.10</td>
+<td>0.96</td>
+<td>0.19</td>
+<td>0.10</td>
+<td>0.93</td>
+<td>0.54</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.74</td>
+<td>0.59</td>
+<td>1.00</td>
+<td>0.30</td>
+<td>0.17</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.61</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/2.html">2</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.62</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.98</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.96</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.73</td>
+<td>0.58</td>
+<td>1.00</td>
+<td>0.41</td>
+<td>0.26</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/3.html">3</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.63</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.99</td>
+<td>0.15</td>
+<td>0.08</td>
+<td>0.96</td>
+<td>0.15</td>
+<td>0.08</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.74</td>
+<td>0.59</td>
+<td>1.00</td>
+<td>0.22</td>
+<td>0.13</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.61</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/4.html">4</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.60</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.98</td>
+<td>0.20</td>
+<td>0.11</td>
+<td>0.96</td>
+<td>0.20</td>
+<td>0.11</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.72</td>
+<td>0.56</td>
+<td>1.00</td>
+<td>0.45</td>
+<td>0.29</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/5.html">5</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.62</td>
+<td>0.61</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.98</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.96</td>
+<td>0.11</td>
+<td>0.06</td>
+<td>0.92</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.98</td>
+<td>0.74</td>
+<td>0.59</td>
+<td>1.00</td>
+<td>0.22</td>
+<td>0.13</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+
+
+<tr bgcolor="yellow"><td>dog: weighted</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.77</td>
+<td>0.68</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.92</td>
+<td>0.13</td>
+<td>0.07</td>
+<td>0.91</td>
+<td>0.14</td>
+<td>0.07</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.71</td>
+<td>0.57</td>
+<td>1.00</td>
+<td>0.32</td>
+<td>0.20</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/1-w.html">1</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.77</td>
+<td>0.68</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.93</td>
+<td>0.17</td>
+<td>0.09</td>
+<td>0.92</td>
+<td>0.18</td>
+<td>0.10</td>
+<td>0.93</td>
+<td>0.54</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.72</td>
+<td>0.58</td>
+<td>1.00</td>
+<td>0.30</td>
+<td>0.17</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.61</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/2-w.html">2</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.77</td>
+<td>0.68</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.91</td>
+<td>0.09</td>
+<td>0.05</td>
+<td>0.90</td>
+<td>0.09</td>
+<td>0.05</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.71</td>
+<td>0.56</td>
+<td>1.00</td>
+<td>0.41</td>
+<td>0.26</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/3-w.html">3</a></td><td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.78</td>
+<td>0.68</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.91</td>
+<td>0.13</td>
+<td>0.07</td>
+<td>0.90</td>
+<td>0.14</td>
+<td>0.07</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.72</td>
+<td>0.58</td>
+<td>1.00</td>
+<td>0.22</td>
+<td>0.13</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.61</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/4-w.html">4</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.77</td>
+<td>0.68</td>
+<td>0.60</td>
+<td>0.97</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.92</td>
+<td>0.19</td>
+<td>0.10</td>
+<td>0.91</td>
+<td>0.19</td>
+<td>0.11</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.70</td>
+<td>0.55</td>
+<td>1.00</td>
+<td>0.45</td>
+<td>0.29</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+<tr><td><a href="dog/5-w.html">5</a></td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.74</td>
+<td>0.60</td>
+<td>0.50</td>
+<td>0.77</td>
+<td>0.68</td>
+<td>0.61</td>
+<td>0.97</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>0.86</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.91</td>
+<td>0.09</td>
+<td>0.05</td>
+<td>0.90</td>
+<td>0.10</td>
+<td>0.05</td>
+<td>0.93</td>
+<td>0.55</td>
+<td>0.39</td>
+<td>0.96</td>
+<td>0.72</td>
+<td>0.58</td>
+<td>1.00</td>
+<td>0.22</td>
+<td>0.13</td>
+<td>0.99</td>
+<td>0.75</td>
+<td>0.60</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>0.00</td>
+</tr>
+
+
+</tbody></table>
+<p><small>n/a: result alignment not provided or not readable<br />
+NaN: division per zero, likely due to empty alignment.</small></p>
+
+
+<h2>Results</h2>
+
+<p>
+The following table presents the harmonic means of precision,
+F-measure and recall for the test suites for all the participants,
+along with their confidence-weighted values. The table also shows
+measures provided by edna, a simple edit distance algorithm on labels
+which is used as a baseline. 
+</p>
+
+<center>
+<table border="1" cellpadding="4" cellspacing="0" rules="COLS">
+<caption>Aggregated results: Harmonic means of precision, F-measure
+  and recall, along with their confidence-weighted values (*: uncompleted results).</caption>
+<tr class="header">
+<td class="text"></td>
+<td colspan="3">biblio</td>
+<td colspan="3">cose</td>
+<td colspan="3">dog</td>
+</tr>
+<tr class="header"><td  class="text">Matching system</td>
+<td>Prec.</td><td>F-m.</td><td>Rec.</td>
+<td>Prec.</td><td>F-m.</td><td>Rec.</td>
+<td>Prec.</td><td>F-m.</td><td>Rec.</td>
+</tr>
+<tr class="even"><td class="text">edna</td>
+<td>.35(.58)</td><td>.41(.54)</td><td>.50</td>
+<td>.44(.72)</td><td>.47(.59)</td><td>.50</td>
+<td>.50(.74)</td><td>.50(.60)</td><td>.50</td>
+</tr>
+<tr class="odd"><td class="text">AML</td>
+<td>.92(.94)</td><td>.55(.56)</td><td>.39</td>
+<td>.46(.59)</td><td>.46(.51)</td><td>.46(.45)</td>
+<td>.98(.96)</td><td>.73(.71)</td><td>.58(.57)</td>
+</tr>
+<tr class="even"><td class="text">AOT_2014</td>
+<td>.80(.90)</td><td>.64(.67)</td><td>.53</td>
+<td>.69(.84)</td><td>.58(.63)</td><td>.50</td>
+<td>.62(.77)</td><td>.62(.68)</td><td>.61</td>
+</tr>
+<tr class="odd"><td class="text">AOTL</td>
+<td>.85(.89)</td><td>.65(.66)</td><td>.53</td>
+<td>.94(.95)</td><td>.65(.65)</td><td>.50</td>
+<td>.97</td><td>.74(.75)</td><td>.60</td>
+</tr>
+<tr class="even"><td class="text">LogMap</td>
+<td>.40(.40)</td><td>.40(.39)</td><td>.40(.37)</td>
+<td>.38(.45)</td><td>.41(.40)</td><td>.45(.37)</td>
+<td>.96(.91)</td><td>.15(.14)</td><td>.08(.07)</td>
+</tr>
+<tr class="odd"><td class="text">LogMap-C</td>
+<td>.42(.41)</td><td>.41(.39)</td><td>.40(.37)</td>
+<td>.39(.45)</td><td>.41(.40)</td><td>.43(.35)</td>
+<td>.98(.92)</td><td>.15(.13)</td><td>.08(.07)</td>
+</tr>
+<tr class="even"><td class="text">LogMapLite</td>
+<td>.43</td><td>.46</td><td>.50</td>
+<td>.37</td><td>.43</td><td>.50</td>
+<td>.86</td><td>.71</td><td>.61</td>
+</tr>
+<tr class="odd"><td class="text">MaasMtch</td>
+<td>.97</td><td>.56</td><td>.39</td>
+<td>.98</td><td>.48</td><td>.31</td>
+<td>.92</td><td>.55</td><td>.39</td>
+</tr>
+<tr class="even"><td class="text">OMReasoner</td>
+<td>.73</td><td>.59</td><td>.50</td>
+<td>.08</td><td>.14</td><td>.50</td>
+<td>*</td><td>*</td><td>*</td>
+</tr>
+<tr class="odd"><td class="text">RSDLWB</td>
+<td>.99</td><td>.66</td><td>.50</td>
+<td>*</td><td>*</td><td>*</td>
+<td>.99</td><td>.75</td><td>.60</td>
+</tr>
+<tr class="even"><td class="text">XMap2</td>
+<td>1.0</td><td>.57</td><td>.40</td>
+<td>1.0</td><td>.28</td><td>.17</td>
+<td>1.0</td><td>.32</td><td>.20</td>
+</tr>
+</tr>
+</table>
+</center>
+
+<p>
+Concerning F-measure results, 
+the AOTL systems seems to achieve the best results before RSDLWB.
+AOTL seems to be very well balanced: it always achieve more than 50%
+recall with still a quite high precision. RSDLWD is slightly better
+than AOTL on two tests but did not provide results on the third one.
+</p>
+<p>
+AOT_2014 is a close follower of AOTL. AML had very good results on dog
+and OMReasoner on biblio.
+</p>
+<p>
+In general, results of the best matchers are largely lower than those
+of the best matchers in the previous year.
+</p>
+
+<p>
+We can consider that we have high-precision matchers (XMap2: 1.0,
+RSDLWB: .99, MaasMatch: .92-.98; AML: (.46)-.98). LogMap-C, LogMap
+achieve also very high precision in dog (their other bad precision are
+certainly due to LogMap matching enties out of the ontology
+namespaces). Of these high-precision matchers, RSDLWB is remarkable
+since it achieves a 50% recall (when it works).
+</p>
+
+<p>
+In general, however the recall of systems is high with figures around
+50% but this may be due to the structure of benchmarks.
+</p>
+
+<p>
+Confidence-weighted measures reward systems able to provide accurate
+confidence values.
+Using confidence-weighted F-measures usually increase F-measure of
+systems showing that thay are able to provide a meaningfull assessment
+of their correspondences.
+The exception to this rule is LogMap whose weighted values are
+lower. Again, this may be due to the out put of correspondences out of
+the ontology namespace or instance correspondences.
+</p>
+
+<p>
+Matchers with lower performance than the baseline are those mentioned
+before as encountering problems when running tests. This is a
+problem that such matchers are not robust to these classical tests.
+</p>
+
+<p>
+There is a large discrepancy between matchers concerning the time
+spent from less than a minute for LogMapLite and AML (we do not count
+StringsAuto which failed to perform many tests) to nearly three hours
+for OntoK. In fact, OntoK takes as much time as all the other matchers
+together. Beside these large differences, we also observed large
+deviations across runs.
+</p>
+
+<!--p>
+We provide the average F-measure point provided per second by
+matchers. This makes a different ordering of matchers: AML (1.04) comes first
+before Hertuda (0.94) and LogMapLite (0.81). None of the matchers with
+the best performances come first. This means that for achieving good
+results, considerable time should be spent (however, YAM++ still performs in
+less than 12 minutes for 94 matching operation).
+</p-->
+
+<p>
+For the systems which have provided their results with confidence measures different from 1 or 0, it is possible to draw precision/recall graphs in order to compare them; these graphs are given in the next figure. The graphs show the real precision at n% recall and they stop when no more correspondences are available; then the end point corresponds to the precision and recall reported in the first table shown above.
+</p>
+
+<div style="text-align: center;">
+<img src="prcurves-biblioc.png" alt="Precision-recall graphs for
+				     biblioc (run 3)." 
+style="border-style: none; float: center; margin-left: 5pt;">
+<br />
+<caption>Precision/recall graphs for biblioc (run 3). The alignments
+  generated by matchers are cut under a threshold necessary for
+  achieving n% recall and the corresponding precision is
+  computed. Figures appearing in the legend are area under curve (AUC).</caption>
+</div>
+
+<p>
+The precision-recall curves confirm the good performances of YAM++ and
+CroMatcher. CroMatcher achieves the same level of recall as YAM++ but
+with consistently lower precision.
+The curves show the large variability across systems participating.
+This year, systems seems to be less focussed on precision and make
+progress at the expense of precision. However, this may be an artifact
+due to systems having problems.
+</p>
+
+<div style="text-align: center;">
+<img src="biblioc-triangle.png" alt="Underwear display for
+				     biblioc (run 3)." 
+style="border-style: none; float: center; margin-left: 5pt;">
+<br />
+<caption>Triangle display for biblioc (run 3).</caption>
+</div>
+
+<p>
+The triangle graph identifies several groups of systems:
+<ul>
+<li>YAM++ and CroMatcher having overall very good results;</li>
+<li>Cider-CL, IAMA, ODGOMS, HerTuda, HotMatch, Maasmatch and WikiMatch
+  obtaining good results;</li>
+<li>AML and WeSeE having high precision but not very high recall;</li>
+<li>Synthesis, RiMOM2003, XMapSig, XMapGen, LogMap and OntoK</li>
+<li>edna, LogMapLite, ServOMap, MapSSS and StringsAuto which are out
+  of the picture.</li>
+</ul>
+</p>
+
+<h2>Contact</h2>
+
+<p>This track has been performed by J&eacute;r&ocirc;me Euzenat.
+If you have any problems working with the ontologies, any questions or suggestions,
+feel free to contact him</p>
+
+<h2>References</h2>
+
+<p>
+[1] J&eacute;r&ocirc;me Euzenat, Maria Ro&#351;oiu, C&aacute;ssia
+Trojahn dos Santos. Ontology matching benchmarks: generation, 
+stability, and discriminability, <i>Journal of web semantics</i> 21:30-48,
+2013 [DOI:<a href="http://dx.doi.org/10.1016/j.websem.2013.05.002">10.1016/j.websem.2013.05.002</a>]
+</p>
+
+<div class="address">
+<div class="footer">http://oaei.ontologymatching.org/2014/results/benchmarks/index.html</div>
+<!--$Id$-->
+</div>
+</body>
+</html>
