@@ -1,17 +1,8 @@
 <html>
 <head>
 <title>Ontology Alignment Evaluation Initiative::Interactive</title>
-<link rel="stylesheet" type="text/css" href="http://oaei.ontologymatching.org/2014/style.css" />
-<style type="text/css">
-#Kopfbereich { position:absolute; top:20px; left:30px; }
-#table { position:static; top:100px; left:30px; }
-body { background-color:#FFFFFF; }
-th,td { padding:1px; }
-td { font-family:Courier New,courier; text-align:center; border:solid 1px #808080 }
-table { border:solid 1px }
-</style>
+<link rel="stylesheet" type="text/css" href="../style.css" />
 <script type="text/javascript">
-
 <!-- array containg all data -->
 var data = new Array( 
 "AML", "0.913**","0.85", "0.735**","0.64", "0.801**","0.73", "2.286", "4.667", "0.497","18624",
@@ -234,35 +225,24 @@ function NumsortInverse(a,b){
     return b-a; 
 }
 </script>
-<title>table</title>
 </head>
 <body onLoad="createSortedLine(-1,''); writeTable(data);">
 
-<br/>
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
-  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+<a style="color: grey; line-height: 5mm;" href="..">Ontology Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
   <a href="http://oaei.ontologymatching.org/">
-  <br/>
-  <br/>
-  <br/>
-  <img  width="150px" src="oaei.jpg" style="clear:left;float:left; margin-left: 1pt; border-style:none;"/></a>
-  <img width="150px" src="http://oaei.ontologymatching.org/oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
- <a href="http://www.seals-project.eu/">
-<img  width="200px" src="Seals-logo-5.png" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
-</div>
-<br/>
-<center>
+  <img width="200px" src="../../oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
 
-<h1>Results for OAEI 2014 - Interactive Track</h1>
-</center>
-<br/>
-<br/>
+  <a href="http://www.seals-project.eu/">
+<img  width="200px" src="../../seals-logo.jpg" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+</div>
+
+<h1>Results for the Interactive Track</h1>
 
 <p><i>The following content is (mainly) based on the final version of the interactive section in the OAEI results paper.<br/> If you notice any kind of error (wrong numbers, incorrect information on a matching system) do not hesitate to contact us.</i></p>
 
-<br/>
 <h2>Description</h2>
+
 <p>
 A lot of Ontology Matching systems have been developed over the last years. After several years of experience, the results can only be slightly improved in terms of the alignment quality (precision/recall resp. F-Measure). Based on this insight, it is clear that fully automatic ontology matching systems slowly reach an upper bound of the results they can achieve. By incorporating user interaction, we expect to improve the alignments even further and to push this upper boundary. Semi-automatic ontology matching approaches are quite promising since humans can really help the systems, for example by detecting incorrect correspondences. 
 </p>
@@ -286,7 +266,7 @@ Moreover, the Conference set has a suitable size such that most of the systems c
 <p>
 The interactive matching track was evaluated at OAEI 2014 for the second time. The goal of this evaluation is to simulate interactive matching (Paulheim et al., 2013), 
 where a human expert is involved to validate mappings found by the matching system. In the evaluation, we look at how interacting with the user improves the matching results.
-For the evaluation, we use the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">conference dataset<a/> with the ra1 alignment, where there is quite a bit of room for improvement, with the best fully automatic, i.e., non-interactive matchers achieve an F-measure of 74%. The SEALS client was modified to allow interactive matchers to ask an oracle, which emulates a (perfect) user. 
+For the evaluation, we use the <a href="../conference/eval.html">conference dataset<a/> with the ra1 alignment, where there is quite a bit of room for improvement, with the best fully automatic, i.e., non-interactive matchers achieve an F-measure of 74%. The SEALS client was modified to allow interactive matchers to ask an oracle, which emulates a (perfect) user. 
 The interactive matcher can present a correspondence to the oracle, which then tells the user whether the correspondence is right or wrong.
 All matchers participating in the interactive track support both interactive and non-interactive matching. This allows us to analyze how much benefit the interaction brings for the individual matchers.
 </p>
@@ -309,13 +289,13 @@ Table 1: Results of the interactive matching track. Statistically significant di
 Furthermore, we report the average number of interactions, showing both the positive and negative examples presented to the oracle and the average proportion between number of interactions and the size of the according reference alignment.
 
 <p>
-The results are depicted in Table 1. The biggest improvement in F-measure, as well as the best overall result is achieved by AML, which increases its F-measure by seven percentage points (compared to the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">non-interactive results</a>). Furthermore, AML show a statistically significant increase in recall as well as precision, while all the other tools except for Hertuda show a significant increase in precision. The increase in precision is in all cases, except for AML, higher than the increase of recall. At the same time, LogMap has the lowest number of interactions with the oracle, which shows that it also makes efficient use of the oracle. While HerTUDA asks on average almost the whole amount of correspondences in the reference alignment, LogMap has around 0.4 interactions per correspondence in the reference alignment. In a truly interactive setting, the number of interactions would mean that the manual effort is minimized.
+The results are depicted in Table 1. The biggest improvement in F-measure, as well as the best overall result is achieved by AML, which increases its F-measure by seven percentage points (compared to the <a href="../2014/conference/eval.html">non-interactive results</a>). Furthermore, AML show a statistically significant increase in recall as well as precision, while all the other tools except for Hertuda show a significant increase in precision. The increase in precision is in all cases, except for AML, higher than the increase of recall. At the same time, LogMap has the lowest number of interactions with the oracle, which shows that it also makes efficient use of the oracle. While HerTUDA asks on average almost the whole amount of correspondences in the reference alignment, LogMap has around 0.4 interactions per correspondence in the reference alignment. In a truly interactive setting, the number of interactions would mean that the manual effort is minimized.
 </p>
 <p>
 On the other hand, Hertuda and WeSeE even show a decrease in recall, which cannot compensate for the increase in precision. Thus, we conclude that their strategy is not as effective than those of the other participants.
 </p>
 <p>
-When comparing to the <a herf="http://oaei.ontologymatching.org/2013/results/interactive/index.html">results of last year</a>, AML improved it's F-measure by almost 10%. On the other hand, LogMap shows a slight decrease in recall, and hence, in F-measure. Compared to the results of the <a href="http://oaei.ontologymatching.org/2014/conference/eval.html">non-interactive conference track</a>, the best interactive matcher (in terms of F-measure) is better than all non-interactive matching systems.
+When comparing to the <a herf="../../2013/results/interactive/index.html">results of last year</a>, AML improved it's F-measure by almost 10%. On the other hand, LogMap shows a slight decrease in recall, and hence, in F-measure. Compared to the results of the <a href="../conference/eval.html">non-interactive conference track</a>, the best interactive matcher (in terms of F-measure) is better than all non-interactive matching systems.
 </p>
 
 <h2>Discussion</h2>
@@ -328,24 +308,22 @@ or allowing other means of interactions than the validation of single correspond
 </p>
 
 
-<h2>Organizers:</h2>
+<h2>Organizers</h2>
+
 Dominique Ritze (University of Mannheim)  dominique[at]informatik[.]uni-mannheim[.]de<br/>
 Heiko Paulheim (University of Mannheim)  heiko[at]informatik[.]uni-mannheim[.]de<br/>
 
 <h2>References</h2>
+
 Cuenca Grau B., Zlatan, D., Eckert, K. & et al. (2013). Results of the Ontology Alignment Evaluation Initiative 2013. Proceedings of the 8th Ontology Matching Workshop, (S. 61-100).<br/><br/>
 Jiménez-Ruiz, E., Grau, B. C., & Yujiao, Z. (2011). LogMap 2.0: towards logic-based, scalable and interactive ontology matching. Proceedings of the 4th International Workshop on Semantic Web Applications and Tools for the Life Sciences, (S. 45-46).<br/><br/>
 Paulheim, H., Hertling, S., & Ritze, D. (2013). Towards Evaluating Interactive Ontology Matching Tools. Proceedings of the 10th Extended Semantic Web Conference, (S. 31-45).<br/><br/>
 Ritze, D. & Paulheim, H. (2011). Towards an automatic parameterization of ontology matching tools based on example mappings. Proceesings of the 6th Ontology Matching Workshop, (S.37-48).<br/><br/>
-</div>
-</body>
-</html>
 
 <br/>
 <div class="address">
 Original page: <a href="http://web.informatik.uni-mannheim.de/oaei-interactive/2014/">http://web.informatik.uni-mannheim.de/oaei-interactive/2014/</a> 
-<div class="footer">http://web.informatik.uni-mannheim.de/oaei-interactive/results/2014/</div>
-<!--$Id$-->
+<div class="footer">http://oaei.ontologymatching.org/2014/interactive/results1.html</div>
 </div>
 </body>
 </html>

@@ -1,4 +1,5 @@
 body {
+    face: tahoma, arial;
 	font-family: sans-serif;
 	color: black;
 	text-align: justify;
@@ -33,8 +34,8 @@ div.footer {
     text-align: center;
     width:100%;
     padding: 0.5em 0 0.5em 0em;
-    border-top: ridge grey;
-    border-bottom: ridge grey;
+    border-top:  1px ridge grey;
+    border-bottom:  1px ridge grey;
 }
 
 div.yellowbar{
@@ -42,9 +43,7 @@ div.yellowbar{
 	background-color: yellow;
 	width:100%;	
 }
-h1 {
 
-}
 a:link {  
 	color: #0074CA; 
 	text-decoration: none
@@ -65,8 +64,8 @@ div.testsuite {
 	width:70%;
 	background-color:#CFF;
 	padding:5px;
-	border-width:1px;
-	border-style:solid;
+	border-width: 1px;
+	border-style: solid;
 }
 
 div.testsuite span.title {
@@ -77,8 +76,19 @@ div.testsuite span.testsuiteid {
 	font-family:monospace;
 }
 
+table {
+	border-left: 1px solid black;
+	border-right: 1px solid black;
+	border-top: 1px solid black;
+	border-bottom: 1px solid black;
+}
+
 td { 
     text-align:center; 
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
 }
 
 td.text {

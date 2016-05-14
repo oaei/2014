@@ -1,0 +1,265 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+<title>OAEI 2014::Large BioMed Track</title>
+<link rel="stylesheet" type="text/css" href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/style.css">
+</head><body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
+  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/2014">
+  <img src="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/oaeismall.jpg" style="float: right; margin-left: 10pt; margin-right: 10pt; margin-bottom: 10pt; border-style: none;" width="175px"></a>
+  <a href="http://www.seals-project.eu/">
+<img src="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/Seals-logo-5.png" style="clear: right; float: right; margin-right: 20pt; margin-left: 10pt; margin-bottom: 10pt; border-style: none;" width="150px"></a>
+</div>
+
+
+<p><b><a href="results2014.html">Results OAEI 2014::Large BioMed Track</a></b></p>
+
+<h2><u>Results of the FMA-NCI matching problem</u></h2>
+
+<p>
+The following tables summarize the results for the tasks in the FMA-NCI matching problem.
+</p>
+
+
+<p><b>LogMap-Bio</b> and <b>AML</b> provided the best results
+in terms of both Recall and F-measure in Task 1 and Task 2, respectively. <b>OMReasoner</b> provided the best results in terms of precision, 
+although its recall was below average.
+
+From the last year participants, XMap and MaasMatch improved considerably their performance with respect to both runtime and F-measure. AML and LogMap obtained again very good results.
+LogMap-Bio improves LogMap's recall in both tasks, however precision is damaged specially in Task 2.
+
+
+</p>
+
+
+<p>Note that efficiency in Task 2 has decreased with respect to Task 1.
+This is mostly due to the fact that larger ontologies also involves more possible 
+candidate alignments and it is harder to keep high precision values without damaging recall,
+and vice versa. Furthermore, AOT, AOTL, RSDLWB and MaasMatch could no complete Task 2. The first three did not finish 
+in less than 10 hours while  MaasMatch rose an "out of memory" exception.
+</p>
+
+<br/>
+
+
+
+<h3>Task 1: FMA-NCI small fragments</h3>
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header">
+<td  class="header" rowspan="2"> System </td>
+<td  class="header" rowspan="2" colspan="1"> Time (s) </td>
+<td  class="header" rowspan="2" colspan="1"> # Mappings </td> </td>
+<td  class="header" colspan="3"> Scores </td>
+<td  class="header" colspan="2"> Incoherence Analysis</td>
+</tr>
+
+
+<tr class="header">
+<td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td> <td  class="header"> F-measure </td> 
+<td  class="header"> Unsat.</td> <td  class="header"> Degree </td> 
+</tr>
+
+
+<tr class="odd">
+<td class="text">AML</td>
+<td> 27 </td><td> 2,690 </td>
+<td> 0.960 </td> <td> 0.899 </td> <td class="bold"> 0.928 </td>
+<td> 2 </td><td class="right">0.02&#37</td> 
+</tr>
+
+
+<tr class="even">
+<td class="text">LogMap</td>
+<td> 14 </td><td> 2,738 </td>
+<td> 0.946 </td> <td> 0.897 </td> <td class="bold"> 0.921 </td>
+<td> 2 </td><td class="right">0.02&#37</td> 
+</tr>
+
+
+<tr class="odd">
+<td class="text">LogMap-Bio</td>
+<td> 975 </td><td> 2,892 </td>
+<td> 0.914 </td> <td> 0.918 </td> <td class="bold"> 0.916 </td>
+<td> 467 </td><td class="right"> 4.5&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">XMap</td>
+<td> 17 </td><td> 2,657 </td>
+<td> 0.932 </td> <td> 0.848 </td> <td class="bold"> 0.888 </td>
+<td> 3,905 </td><td class="right"> 38.0&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMapLite</td>
+<td> 5 </td><td> 2,479 </td>
+<td> 0.967 </td> <td> 0.819 </td> <td class="bold"> 0.887 </td>
+<td> 2,103 </td><td class="right"> 20.5&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMap-C</td>
+<td> 81 </td><td> 2,153 </td>
+<td> 0.962 </td> <td> 0.724 </td> <td class="bold"> 0.826 </td>
+<td> 2 </td><td class="right">0.02&#37</td> 
+</tr>
+
+
+<tr class="odd">
+<td class="text">MaasMatch</td>
+<td> 1,460 </td><td> 2,981 </td>
+<td> 0.808 </td> <td> 0.840 </td> <td class="bold"> 0.824 </td>
+<td> 8,767 </td><td class="right"> 85.3&#37</td></tr>
+
+
+<tr class="base">
+<td class="header">Average</td>
+<td> 3,193 </td><td> 2,287 </td>
+<td> 0.910 </td> <td> 0.704 </td> <td class="bold"> 0.757 </td>
+<td> 2,277 </td><td class="right"> 22.2&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">AOT</td>
+<td> 9,341 </td><td> 3,696 </td>
+<td> 0.662 </td> <td> 0.855 </td> <td class="bold"> 0.746 </td>
+<td> 8,373 </td><td class="right"> 81.4&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">OMReasoner</td>
+<td> 82 </td><td> 1,362 </td>
+<td> 0.995 </td> <td> 0.466 </td> <td class="bold"> 0.635 </td>
+<td> 56 </td><td class="right"> 0.5&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">RSDLWB</td>
+<td> 2,216 </td><td> 728 </td>
+<td> 0.962 </td> <td> 0.236 </td> <td class="bold"> 0.380 </td>
+<td> 22 </td><td class="right"> 0.2&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">AOTL</td>
+<td> 20,908 </td><td> 790 </td>
+<td> 0.902 </td> <td> 0.237 </td> <td class="bold"> 0.375 </td>
+<td> 1,356 </td><td class="right"> 13.2&#37</td></tr>
+
+
+
+
+<caption><b>Table 1:</b> Results for the largebio task 1.</caption>
+</table>
+
+
+<br/><br/>
+
+
+
+<h3>Task 2: FMA-NCI whole ontologies</h3>
+
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header">
+<td  class="header" rowspan="2"> System </td>
+<td  class="header" rowspan="2" colspan="1"> Time (s) </td>
+<td  class="header" rowspan="2" colspan="1"> # Mappings </td> </td>
+<td  class="header" colspan="3"> Scores </td>
+<td  class="header" colspan="2"> Incoherence Analysis</td>
+</tr>
+
+
+<tr class="header">
+<td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td> <td  class="header"> F-measure </td> 
+<td  class="header"> Unsat.</td> <td  class="header"> Degree </td> 
+</tr>
+
+<tr class="odd">
+<td class="text">AML</td>
+<td> 112 </td><td> 2,931 </td>
+<td> 0.832 </td> <td> 0.856 </td> <td class="bold"> 0.844 </td>
+<td> 10 </td><td class="right"> 0.007&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMap</td>
+<td> 106 </td><td> 2,678 </td>
+<td> 0.863 </td> <td> 0.808 </td> <td class="bold"> 0.834 </td>
+<td> 13 </td><td class="right"> 0.009&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMap-Bio</td>
+<td> 1,226 </td><td> 3,412 </td>
+<td> 0.724 </td> <td> 0.874 </td> <td class="bold"> 0.792 </td>
+<td> 40 </td><td class="right"> 0.027&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">XMap</td>
+<td> 144 </td><td> 2,571 </td>
+<td> 0.835 </td> <td> 0.745 </td> <td class="bold"> 0.787 </td>
+<td> 9,218 </td><td class="right"> 6.3&#37</td></tr>
+
+
+<tr class="base">
+<td class="header">Average</td>
+<td> 5,470 </td><td> 2,655 </td>
+<td> 0.824 </td> <td> 0.746 </td> <td class="bold"> 0.768 </td>
+<td> 5,122 </td><td class="right"> 3.5&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMap-C</td>
+<td> 289 </td><td> 2,124 </td>
+<td> 0.877 </td> <td> 0.650 </td> <td class="bold"> 0.747 </td>
+<td> 9 </td><td class="right"> 0.006&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMapLite</td>
+<td> 44 </td><td> 3,467 </td>
+<td> 0.675 </td> <td> 0.819 </td> <td class="bold"> 0.740 </td>
+<td> 26,441 </td><td class="right"> 18.1&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">OMReasoner</td>
+<td> 36,369 </td><td> 1,403 </td>
+<td> 0.964 </td> <td> 0.466 </td> <td class="bold"> 0.628 </td>
+<td> 123 </td><td class="right"> 0.084&#37</td></tr>
+
+
+
+
+
+
+<caption><b>Table 2:</b> Results for the largebio task 2.</caption>
+</table>
+
+
+
+
+
+
+<br />
+<br />
+
+
+
+<div class="address">
+<div class="footer">
+Contact: ernesto [at] cs [.] ox [.] ac [.] uk <br />
+<a href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/">http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/</a></div>
+<!--$Id$-->
+</div>
+</body></html>

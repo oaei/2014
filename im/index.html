@@ -1,0 +1,292 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>OAEI 2014::Instance Matching Track</title>
+<link rel="stylesheet" type="text/css" href="../style.css" />
+<link rel="stylesheet" type="text/css" href="css/slimbox2.css" media="screen" />
+<link rel="stylesheet" type="text/css" href="css/popup.css" media="all" />
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=UnifrakturMaguntia">
+<link rel="stylesheet" href="css/jqmath-0.4.0.css">
+<script src="js/jquery-1.4.3.min.js"></script>
+<script src="js/jqmath-etc-0.4.0.min.js"></script>
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/slimbox2.js"></script>
+<script type="text/javascript" src="js/popup.js"></script>
+<script type="text/javascript" src="js/hidecode.js"></script>
+</head>
+<body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="..">Ontology Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/">
+  <img width="200px" src="../../oaeismall.jpg" style="float:right; margin-left: 5pt; border-style:none;"/></a>
+  <a href="http://www.seals-project.eu/">
+<img  width="200px" src="../../seals-logo.jpg" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+</div>
+
+<h1>Instance Matching Track</h1>
+
+
+<p>The Instance Matching Track aims at evaluating the performance of matching tools when the goal is to detect the degree of similarity between pairs of items/instances expressed in the form of OWL Aboxes. </p>
+
+<p>The track is organized in two independent tasks, namely <strong>Identity Recognition (<i>id-rec task</i>)</strong> and <strong>Similarity Recognition (<i>sim-rec task</i>)</strong>.
+</p>
+
+<p>
+For each task, participants receive two datasets called <i>source</i> and <i>target</i>, respectively. The task goal is to discover the matching pairs (i.e., mappings) among the instances in the source dataset and the instances in the target dataset. Both the tasks are <i>blind</i>, meaning that the set of expected mappings (i.e., reference alignment) is not given to the participants.
+</p>
+
+<div>
+Access to the datasets for both the tasks of the OAEI 2014 
+campaign:
+<ul>
+<li>Download as a zip file (<a href="im_oaei2014_datasets.zip">im_oaei2014_datasets.zip</a>)</li>
+<li>Access via the SEALS platform. Dataset identifiers for the SEALS OMT client:
+
+<div class="testsuite">
+<b>Id-rec task</b>
+<ul>
+<li><b>Repository:</b> <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+<li><b>Suite-ID:</b> <span class="testsuiteid">14366713-cc4d-487e-a2fd-80e6700bae25</span></li>
+<li><b>Version-ID:</b> <span class="testsuiteid">3aa04b2b-47b2-4259-a381-64d622bd32be</span></li>
+</ul>
+</div>
+
+<div class="testsuite">
+<b>Sim-rec task</b>
+<ul>
+<li><b>Repository:</b> <span class="testsuiteid">http://seals-test.sti2.at/tdrs-web/</span></li>
+<li><b>Suite-ID:</b> <span class="testsuiteid">e65599bb-8c49-4f59-bd6b-6c970bfbee7f</span></li>
+<li><b>Version-ID:</b> <span class="testsuiteid">f392b30e-51fb-4a00-9cfa-702a33fb1aff</span></li>
+</ul>
+</div>
+
+</li>
+</ul>
+</div>
+
+<h2>Identity Recognition Task (<a onclick="toggleMe('idrec_results'); return false;" href="index.html#">show/hide results</a>)</h2>
+
+<div id="idrec_results" class="results" style="display:none;"> 
+    <h2>Results of the Identity Recognition Task</h2>
+    <h3>Participants</h3>  
+    <div class="res_content">
+    <ul>
+    <li>InsMT</li>
+    <li>InsMTL</li>
+    <li>LogMap</li>
+    <li>LogMap-C</li>
+    <li>RiMOM-IM</li>
+    </ul>
+    </div>
+    
+    <h3>Expected mappings</h3>  
+    <div class="res_content">
+    The set of <a href="oaei2014_identity_mappings.rdf" target="_blank">expected mappings</a> (initially hidden to the participants) is now available.
+    </div>
+    
+    <h3>Analysis by precision, recall, and F-measure</h3>
+    <div class="cell-container">
+
+	<div class="header-table">
+	<div class="table-row">
+	<div class="cell-container">
+	<div class="table-data-left">
+    <a title="Identity recognition task - precision, recall, f-measure" rel="lightbox" href="plots/idrec/prf_bar.png"><img alt="Identity recognition task - precision, recall, f-measure" src="plots/idrec/prf_bar.png" class="plot" /></a>
+    </div>
+    <div class="table-data-right">
+    <table cellpadding="5" cellspacing="2">
+    <tr>
+    <td class="bold"></td>
+    <td class="bold">Precision</td>
+    <td class="bold">Recall</td>
+    <td class="bold">F-measure</td>
+    </tr>
+    <tr>
+    <td class="bold">InsMT</td>
+    <td class="text">0.0008</td>
+    <td class="text">0.7785</td>
+    <td class="text">0.0015</td>
+    </tr>
+    <tr>
+    <td class="bold">InsMTL</td>
+    <td class="text">0.0008</td>
+    <td class="text">0.7785</td>
+    <td class="text">0.0015</td>
+    </tr>
+    <tr>
+    <td class="bold">LogMap</td>
+    <td class="text">0.6031</td>
+    <td class="text">0.0540</td>
+    <td class="text">0.0991</td>
+    </tr>
+    <tr>
+    <td class="bold">LogMap-C</td>
+    <td class="text">0.6421</td>
+    <td class="text">0.0417</td>
+    <td class="text">0.0783</td>
+    </tr>
+    <tr>
+    <td class="bold">RiMOM-IM</td>
+    <td class="text">0.6491</td>
+    <td class="text">0.4894</td>
+    <td class="text">0.5581</td>
+    </tr>
+    </table>
+    </div></div></div></div>
+    </div>
+
+    <h3>Analysis by increasing values of matching threshold</h3>
+    <div class="res_content">
+    For each matching tool, we observe precision, recall, and F-measure when increasing values of matching threshold are specified. The threshold defines the minimum matching value between a pair of instances that is required for considering them as referring to the same real-world entity. 
+	<div class="header-table">
+	<div class="table-row">
+	<div class="cell-container">
+	<div class="table-cell">
+		<a title="Identity recognition task - analysis by matching threshold - InsMT" rel="lightbox" href="plots/idrec/th_insMT.png"><img class="plot" alt="Identity recognition task - analysis by matching threshold - InsMT" src="plots/idrec/th_insMT.png" /></a>
+	</div>
+	<div class="table-cell">
+		<a title="Identity recognition task - analysis by matching threshold - InsMTL" rel="lightbox"  href="plots/idrec/th_insMTL.png"><img class="plot" alt="Identity recognition task - analysis by matching threshold - InsMTL" src="plots/idrec/th_insMTL.png" /></a>
+	</div>
+	<div class="table-cell">
+		<a title="Identity recognition task - analysis by matching threshold - LogMap" rel="lightbox" href="plots/idrec/th_logmap.png"><img class="plot" alt="Identity recognition task - analysis by matching threshold - LogMap" src="plots/idrec/th_logmap.png" /></a>
+	</div>
+	<div class="table-cell">
+		<a title="Identity recognition task - analysis by matching threshold - LogMap-C"  rel="lightbox" href="plots/idrec/th_logmap_c.png"><img class="plot" alt="Identity recognition task - analysis by matching threshold - LogMap-C" src="plots/idrec/th_logmap_c.png" /></a>
+	</div>
+	<div class="table-cell">
+		<a title="Identity recognition task - analysis by matching threshold - RiMOM-IM"  rel="lightbox" href="plots/idrec/th_rimom.png"><img class="plot" alt="Identity recognition task - analysis by matching threshold - RiMOM-IM" src="plots/idrec/th_rimom.png" /></a>
+	</div>
+	</div>
+	</div><!--table row close here-->	
+	</div><!--header table close here-->	
+    </div>
+</div> <!--toShow end-->
+<p>The goal of the id-rec task is to determine when two OWL instances describe the same real-world entity.</p> 
+<p>The datasets of the id-rec task have been produced by altering a set of original data with the aim to generate multiple descriptions of the same real-world entities where different languages and representation formats are employed.</p>
+<div>
+We provide two Aboxes:
+<ul>
+<li>oaei2014_identity_a.owl - (source dataset)</li>
+<li>oaei2014_identity_b.owl - (target dataset)</li>
+</ul>
+The source Abox contains 1330 instances described through 4 classes, 5 datatype properties, and 1 annotation property. The target Abox contains 2649 instances described through 4 classes, 4 datatype properties, 1 object property, and 1 annotation property.
+</div>
+
+<p><strong>What we expect from participants</strong>. Participants are requested to match the instances of the class <code>http://www.instancematching.org/ontologies/oaei2014#Book</code> in the source Abox against the instances of the corresponding class in the target Abox.
+The task goal is to produce a set of mappings between the pairs of matching instances that are found to refer to the same real-world entity. A book instance in the source Abox <strong>can have none, one, or more than one</strong> matching counterparts in the target Abox. 
+</p>
+
+<p>
+<strong>Evaluation strategy</strong>. The mapping produced by the participants will be compared against a ground truth where an instance <code>i</code> in the source dataset is associated with all the instances in the target dataset that represent an altered description of <code>i</code>. Evaluation will be performed through precision, recall, and F-measure.
+</p>
+
+<p>
+<strong>Submission procedure</strong>. The task evaluation will be executed with the support of <a href="http://www.seals-project.eu/">SEALS</a>. 
+Participants are requested to adjust their matching tool in a way that it can be invoked on the 
+SEALS platform (see <a href="http://oaei.ontologymatching.org/2014/seals-eval.html">OAEI 2014 evaluation details</a>). 
+</p>
+<p>
+Additionally, participants are also required to provide the results in the TSV format, i.e., <br />
+<code>uri_of_source_instance\turi_of_target_instance\tsimilarity_value\n</code><br />
+and to send a text file containing the mappings to <a href="mailto:alfio.ferrara@unimi.it">Alfio Ferrara (alfio.ferrara@unimi.it)</a>.
+</p>
+
+
+<h2>Similarity Recognition Task (<a onclick="toggleMe('simrec_results'); return false;" href="index.html#">show/hide results</a>)</h2>
+
+<div id="simrec_results" class="results" style="display:none;"> 
+    <h2>Results of the Similarity Recognition Task</h2>
+    <h3>Participants</h3>  
+    <div class="res_content">
+    <ul>
+    <li>InsMT</li>
+    <li>RiMOM-IM</li>
+    </ul>
+    </div>
+    
+    <h3>Expected mappings</h3>  
+    <div class="res_content">
+    The set of <a href="oaei2014_similarity_mappings.rdf" target="_blank">expected mappings</a> (initially hidden to the participants) is now available.
+    </div>
+    
+    <h3>Mapping analysis</h3>
+    <div class="cell-text-container">
+    We call <i>reference alignment</i> the mapping set obtained through crowdsourcing, where each mapping is associated with a similarity degree &sigma; defined by the workers involved in the crowdsourcing activities. The cardinality of the reference alignment is <code>4.104</code> mappings.<br />
+    In the analysis, for each mapping, we are interested in comparing the similarity degree of the reference alignment against the similarity degree calculated by the matching tools of the participants.<br />
+    In the diagram, for a mapping <code>m</code> (i.e., the mapping between a certain instance <code>i</code> of the source dataset and a certain instance <code>j</code> of the target dataset):
+    <ul>
+    <li>we plot the similarity degree &sigma; of the mapping <code>m</code> in the reference alignment (red line);</li>
+    <li>we plot the distance between &sigma; and the similarity degree calculated by the matching tool (blue line for InsMT; green line for RiMOM-IM).</li>
+    </ul>
+    For the sake of readability, the mappings of the reference alignment are sorted according to the associated similarity degree.
+    <div class="cell-container">
+    <a title="Similarity recognition task - mapping analysis" rel="lightbox" href="plots/simrec/sim_map_diff.png"><img alt="Similarity recognition task - mapping analysis" src="plots/simrec/sim_map_diff.png" class="plot" /></a>
+    </div></div>
+    <h3>Analysis by range of distance</h3>
+    <div class="cell-text-container">
+We split the range [0,1] of possible similarity degrees into ten smaller ranges of size <code>0.1</code> that we call <i>range of distance</i>. A range of distance <code>r</code> is populated with those mappings whose distance from the reference alignment is in the range of <code>r</code>. Consider a mapping <code>m</code>:
+<ul>
+<li>&sigma; is the similarity degree of the mapping <code>m</code> in the reference alignment;</li>
+<li>&tau; is the similarity degree of the mapping <code>m</code> calculated by a considered matching tool.</li>
+</ul>
+The mapping <code>m</code> is placed in the range of distance corresponding to the value <code>|&sigma; - &tau;|</code>.
+    <div class="cell-container">
+    <a title="Similarity recognition task - analysis by range of distance" rel="lightbox" href="plots/simrec/sim_map_class.png"><img alt="Similarity recognition task - analysis by range of distance" src="plots/simrec/sim_map_class.png" class="plot" /></a>
+    </div>
+    As a further, synthetic analysis indicator, for each matching tool, we calculate the Euclidean distance with respect to the reference alignment. Consider:
+<ul>
+<li><code>M</code> is the overall number of mappings in the reference alignment based on crowdsourcing (i.e., <code>4.104</code> mappings);</li>
+<li>&sigma; is the similarity degree of a mapping in the reference alignment;</li>
+<li>&tau; is the similarity degree of a mapping calculated by the considered matching tool.</li>
+</ul>
+The Euclidean distance is calculated as follows:
+$$d=√{∑↙{i=1}↖M (&sigma;_i - &tau;_i)^2}$$
+As a result, we have
+<ul>
+<li><code>d(InsMT) = 37.03</code></li>
+<li><code>d(RiMOM) = 21.83</code></li>
+</ul>
+ 
+    </div>
+</div> <!--toShow end-->
+
+<p>The goal of the sim-rec task is to evaluate the degree of similarity between two OWL instances, even when the two instances describe different real-world entities. 
+</p>
+<p>The datasets of the sim-rec task have been produced through crowdsourcing by employing the <strong><a href="http://island.ricerca.di.unimi.it/projects/argo/">Argo system (Italian language)</a></strong>. More than 250 workers have been involved in the crowdsourcing process to evaluate the degree of similarity between pairs of instances describing real books. Crowdsourcing activities have been organized into a set of HITs (Human Intelligent Task) assigned to workers for execution. A HIT is a question where the worker is asked to evaluate the degree of similarity of two given instances. The worker exploits the instances (i.e., book descriptions) &ldquo;at a glance&rdquo; and she/he has to specify her/his own perceived similarity by assigning a degree in the range [0,1].  
+</p>
+<div>
+We provide two Aboxes:
+<ul>
+<li>oaei2014_similarity_a.owl - (source dataset)</li>
+<li>oaei2014_similarity_b.owl - (target dataset)</li>
+</ul>
+</div>
+
+<p><strong>What we expect from participants</strong>. Participants are requested to match the instances of the class <code>http://www.instancematching.org/ontologies/oaei2014#Book</code> in the source Abox against the instances of the corresponding class in the target Abox.
+The task goal is to produce a complete set of mappings between any pair of instances. The source Abox contains 173 book instances and the target Abox contains 172 book instances, then we expect the participants to provide <code>173x172 = 29756</code> mappings, each one featured by a <strong>degree of similarity in the range [0,1]</strong>. 
+</p>
+
+<p>
+<strong>Evaluation strategy</strong>. The mappings produced by the participants will be compared against the mappings obtained through crowdsourcing. Given a mapping <code>m</code>, we will compare the similarity degree assigned to <code>m</code> by the matching tool against the corresponding similarity degree assigned by the crowdsourcing workers. The evaluation will be performed through the Euclidean distance.
+</p>
+
+<p>
+<strong>Submission procedure</strong>. The task evaluation will be executed with the support of <a href="http://www.seals-project.eu/">SEALS</a>. 
+Participants are requested to adjust their matching tool in a way that it can be invoked on the 
+SEALS platform (see <a href="http://oaei.ontologymatching.org/2014/seals-eval.html">OAEI 2014 evaluation details</a>). 
+</p>
+<p>
+Additionally, participants are also required to provide the results in the TSV format, i.e., <br />
+<code>uri_of_source_instance\turi_of_target_instance\tsimilarity_value\n</code><br />
+and to send a text file containing the mappings to <a href="mailto:alfio.ferrara@unimi.it">Alfio Ferrara (alfio.ferrara@unimi.it)</a>.
+</p>
+
+<p>Contact: alfio [.] ferrara [at] unimi [.] it</p>
+
+<div class="address">
+Original page: <a href="http://islab.di.unimi.it/im_oaei_2014/index.html">http://islab.di.unimi.it/im_oaei_2014/index.html</a> [cached: 13/05/2016]
+<div class="footer">http://oaei.ontologymatching.org/2014/im/index.html</div>
+</div>
+</body>
+</html>

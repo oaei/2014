@@ -1,0 +1,234 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+<title>OAEI 2014::Large BioMed Track</title>
+<link rel="stylesheet" type="text/css" href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/style.css">
+</head><body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2014/">Ontology
+  Alignment Evaluation Initiative - OAEI-2014 Campaign</a>
+  <a href="http://oaei.ontologymatching.org/2014">
+  <img src="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/oaeismall.jpg" style="float: right; margin-left: 10pt; margin-right: 10pt; margin-bottom: 10pt; border-style: none;" width="175px"></a>
+  <a href="http://www.seals-project.eu/">
+<img src="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/Seals-logo-5.png" style="clear: right; float: right; margin-right: 20pt; margin-left: 10pt; margin-bottom: 10pt; border-style: none;" width="150px"></a>
+</div>
+
+
+<p><b><a href="results2014.html">Results OAEI 2014::Large BioMed Track</a></b></p>
+
+<h2><u>Results of the SNOMED-NCI matching problem</u></h2>
+
+<p>The following tables summarize the results for the tasks in the SNOMED-NCI matching problem.</p>
+
+<p> 
+<b>AML</b> provided the best results
+in terms of both Recall and F-measure in Task 5, while <b>OMReasoner</b> provided the 
+best results in terms of precision. Task 6 was completely dominated by AML.
+</p>
+
+<p>
+As in the previous matching problems, efficiency decreases as the ontology size
+increases. 
+Furthermore, AOT, AOTL, RSDLWB could no complete neither Task 5 nor Task 6 
+in less than 10 hours. MaasMatch rose a "stack overflow" exception in Task 5 and an "out of memory" exception in Task 6, while OMReasoner could not complete Task 6 within the permitted time.
+</p>
+
+</p>
+
+<br/>
+
+<h3>Task 5: SNOMED-NCI small fragments</h3>
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header">
+<td  class="header" rowspan="2"> System </td>
+<td  class="header" rowspan="2" colspan="1"> Time (s) </td>
+<td  class="header" rowspan="2" colspan="1"> # Mappings </td> </td>
+<td  class="header" colspan="3"> Scores </td>
+<td  class="header" colspan="2"> Incoherence Analysis</td>
+</tr>
+
+
+<tr class="header">
+<td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td> <td  class="header"> F-measure </td> 
+<td  class="header"> Unsat.</td> <td  class="header"> Degree </td> 
+</tr>
+
+<tr class="odd">
+<td class="text">AML</td>
+<td> 831 </td><td> 14,131 </td>
+<td> 0.917 </td> <td> 0.724 </td> <td class="bold"> 0.809 </td>
+<td> &ge;0 </td><td class="right"> &ge;0.0&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMap-Bio</td>
+<td> 1,379 </td><td> 14,360 </td>
+<td> 0.880 </td> <td> 0.709 </td> <td class="bold"> 0.786 </td>
+<td> &ge;23 </td><td class="right"> &ge;0.031&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMap</td>
+<td> 263 </td><td> 14,011 </td>
+<td> 0.889 </td> <td> 0.699 </td> <td class="bold"> 0.783 </td>
+<td> &ge;23 </td><td class="right"> &ge;0.031&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">XMap</td>
+<td> 182 </td><td> 14,223 </td>
+<td> 0.849 </td> <td> 0.665 </td> <td class="bold"> 0.746 </td>
+<td> &ge;65,512 </td><td class="right"> &ge;87.1&#37</td></tr>
+
+
+<tr class="base">
+<td class="header">Average</td>
+<td> 1,522 </td><td> 12,177 </td>
+<td> 0.911 </td> <td> 0.611 </td> <td class="bold"> 0.722 </td>
+<td> 23,078 </td><td class="right"> 30.7&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMapLite</td>
+<td> 76 </td><td> 10,962 </td>
+<td> 0.948 </td> <td> 0.567 </td> <td class="bold"> 0.710 </td>
+<td> &ge;60,426 </td><td class="right"> &ge;80.3&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMap-C</td>
+<td> 2,723 </td><td> 10,432 </td>
+<td> 0.909 </td> <td> 0.531 </td> <td class="bold"> 0.670 </td>
+<td> &ge;0 </td><td class="right"> &ge;0.0&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">OMReasoner</td>
+<td> 5,206 </td><td> 7,120 </td>
+<td> 0.983 </td> <td> 0.383 </td> <td class="bold"> 0.551 </td>
+<td> &ge;35,568 </td><td class="right"> &ge;47.3&#37</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+<caption><b>Table 1:</b> Results for the largebio task 5.</caption>
+
+
+</table>
+
+
+<br/><br/>
+
+
+
+<h3>Task 6: NCI whole ontology with SNOMED large fragment</h3>
+
+
+
+<table cellpadding="4" cellspacing="0">
+
+<tr class="header">
+<td  class="header" rowspan="2"> System </td>
+<td  class="header" rowspan="2" colspan="1"> Time (s) </td>
+<td  class="header" rowspan="2" colspan="1"> # Mappings </td> </td>
+<td  class="header" colspan="3"> Scores </td>
+<td  class="header" colspan="2"> Incoherence Analysis</td>
+</tr>
+
+
+<tr class="header">
+<td  class="header"> Precision </td><td  class="header"> &nbsp;Recall&nbsp; </td> <td  class="header"> F-measure </td> 
+<td  class="header"> Unsat.</td> <td  class="header"> Degree </td> 
+</tr>
+
+
+
+<tr class="odd">
+<td class="text">AML</td>
+<td> 497 </td><td> 12,626 </td>
+<td> 0.912 </td> <td> 0.645 </td> <td class="bold"> 0.756 </td>
+<td> &ge;0 </td><td class="right"> &ge;0.0&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMap-Bio</td>
+<td> 2,545 </td><td> 12,507 </td>
+<td> 0.852 </td> <td> 0.599 </td> <td class="bold"> 0.703 </td>
+<td> &ge;37 </td><td class="right"> &ge;0.020&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMap</td>
+<td> 917 </td><td> 12,167 </td>
+<td> 0.863 </td> <td> 0.590 </td> <td class="bold"> 0.701 </td>
+<td> &ge;36 </td><td class="right"> &ge;0.019&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">XMap</td>
+<td> 490 </td><td> 12,525 </td>
+<td> 0.843 </td> <td> 0.584 </td> <td class="bold"> 0.690 </td>
+<td> &ge;134,622 </td><td class="right"> &ge;71.1&#37</td></tr>
+
+
+<tr class="base">
+<td class="header">Average</td>
+<td> 1,181 </td><td> 12,024 </td>
+<td> 0.858 </td> <td> 0.575 </td> <td class="bold"> 0.687 </td>
+<td> 47,578 </td><td class="right"> 25.1&#37</td></tr>
+
+
+<tr class="even">
+<td class="text">LogMapLite</td>
+<td> 89 </td><td> 12,907 </td>
+<td> 0.798 </td> <td> 0.567 </td> <td class="bold"> 0.663 </td>
+<td> &ge;150,776 </td><td class="right"> &ge;79.6&#37</td></tr>
+
+
+<tr class="odd">
+<td class="text">LogMap-C</td>
+<td> 2,548 </td><td> 9,414 </td>
+<td> 0.880 </td> <td> 0.464 </td> <td class="bold"> 0.608 </td>
+<td> &ge;1 </td><td class="right"> &ge;0.001&#37</td></tr>
+
+
+
+
+
+
+
+
+
+<caption><b>Table 2:</b> Results for the largebio task 6.</caption>
+
+</table>
+
+
+
+
+
+
+<br />
+<br />
+
+
+
+<div class="address">
+<div class="footer">
+Contact: ernesto [at] cs [.] ox [.] ac [.] uk <br />
+<a href="http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/">http://www.cs.ox.ac.uk/isg/projects/SEALS/oaei/</a></div>
+<!--$Id$-->
+</div>
+</body></html>
